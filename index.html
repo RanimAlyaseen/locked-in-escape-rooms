@@ -1,0 +1,2536 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOCKED IN | Kayaşehir Korku & Kaçış Evi — İstanbul</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;700;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void: '#070709',
+            surface: '#0f1014',
+            panel: '#15171e',
+            blood: '#dc2626',
+            bloodDark: '#7f1d1d',
+            amberWarn: '#f59e0b',
+            nightGreen: '#22c55e',
+          },
+          fontFamily: {
+            display: ['Anton', 'Cairo', 'sans-serif'],
+            sans: ['Inter', 'Cairo', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'glitch': 'glitch 2.5s infinite',
+            'scanline': 'scanline 6s linear infinite',
+            'float': 'float 4s ease-in-out infinite',
+            'radar': 'radar 2.2s cubic-bezier(0, 0, 0.2, 1) infinite',
+          },
+          keyframes: {
+            glitch: {
+              '0%, 92%, 100%': { transform: 'translate(0, 0) skew(0deg)' },
+              '93%': { transform: 'translate(-2px, 1px) skew(-2deg)' },
+              '95%': { transform: 'translate(2px, -1px) skew(2deg)' },
+              '97%': { transform: 'translate(-1px, 0) skew(0deg)' },
+            },
+            scanline: {
+              '0%': { transform: 'translateY(-100%)' },
+              '100%': { transform: 'translateY(1000%)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+            radar: {
+              '75%, 100%': { transform: 'scale(1.8)', opacity: '0' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #070709;
+      color: #f3f4f6;
+      overflow-x: hidden;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #070709; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #dc2626; }
+
+    /* CRT & Surveillance Grain Overlay */
+    .crt-grid {
+      background-image: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.35) 50%),
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+      background-size: 100% 3px, 6px 100%;
+    }
+    .night-vision {
+      filter: grayscale(100%) contrast(135%) brightness(90%) sepia(25%) hue-rotate(70deg);
+    }
+    .red-room-filter {
+      filter: contrast(130%) saturate(160%) hue-rotate(-15deg);
+    }
+    /* RTL Adjustments */
+    [dir="rtl"] .font-display {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      letter-spacing: 0 !important;
+    }
+    .hex-badge {
+      clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
+    }
+    /* Glowing Card Hover */
+    .room-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .room-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 45px -15px rgba(220, 38, 38, 0.35);
+      border-color: rgba(220, 38, 38, 0.7);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-blood selection:text-white">
+
+  <!-- TOP EMERGENCY / VALUE TICKER -->
+  <div class="bg-gradient-to-r from-bloodDark via-blood to-bloodDark text-white text-xs sm:text-sm py-2 px-4 border-b border-red-400/20">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="inline-block w-2 h-2 rounded-full bg-white animate-ping"></span>
+        <span data-i18n="topBanner">🎥 TÜM REZERVASYONLARDA OYUN İÇİ GECE GÖRÜŞ VİDEOSU ÜCRETSİZ HEDİYE! • KAPIDA ÖDEME</span>
+      </div>
+      <div class="flex items-center gap-3 text-xs font-mono">
+        <span class="opacity-90">📍 KAYAŞEHİR, İSTANBUL</span>
+        <span class="hidden sm:inline opacity-60">|</span>
+        <span class="hidden sm:inline">🕒 12:00 – 22:00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 bg-void/90 backdrop-blur-xl border-b border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-lg bg-blood/15 border border-blood/50 flex items-center justify-center relative overflow-hidden group-hover:bg-blood group-hover:text-white transition">
+          <svg class="w-5 h-5 text-blood group-hover:text-white transition" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display text-2xl sm:text-3xl tracking-wider text-white block leading-none animate-glitch">LOCKED IN</span>
+          <span class="text-[10px] font-mono tracking-[0.2em] text-zinc-400 uppercase block mt-0.5" data-i18n="brandSub">KAYAŞEHİR ESCAPE</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-zinc-300">
+        <a href="#rooms" class="hover:text-white transition" data-i18n="navRooms">Odalar & Karşılaştırma</a>
+        <a href="#cameras" class="hover:text-white transition flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-blood animate-pulse"></span>
+          <span data-i18n="navCameras">Gece Görüş Kamerası</span>
+        </a>
+        <a href="#rules" class="hover:text-white transition" data-i18n="navRules">Oyun Kuralları</a>
+        <a href="#expect" class="hover:text-white transition" data-i18n="navExpect">Bilmeniz Gerekenler</a>
+        <a href="#booking" class="hover:text-white transition" data-i18n="navBook">Rezervasyon</a>
+        <a href="#groups" class="hover:text-amberWarn transition" data-i18n="navGroups">Büyük Gruplar</a>
+      </nav>
+
+      <!-- Actions: My QR Pass + Language Switcher + CTA -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Quick Find QR Button (Always accessible!) -->
+        <button onclick="openMyPassesModal()" id="headerQrBtn" class="relative flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs sm:text-sm font-medium text-amber-400 transition" title="QR Biletini Bul">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h-2zM19 15h2v2h-2zM15 19h2v2h-2zM19 19h2v2h-2z"/>
+          </svg>
+          <span class="hidden sm:inline" data-i18n="myQrBtn">QR Biletim</span>
+          <span id="savedBadgeCount" class="hidden px-1.5 py-0.2 text-[10px] font-bold bg-blood text-white rounded-full">0</span>
+        </button>
+
+        <!-- 3-Language Switcher (TR / EN / AR) -->
+        <div class="flex items-center bg-zinc-900 border border-zinc-800 rounded-lg p-0.5 text-xs font-bold" role="group" aria-label="Language Switcher">
+          <button onclick="setLanguage('tr')" id="lang-tr" class="px-2 py-1 rounded-md transition bg-blood text-white">TR</button>
+          <button onclick="setLanguage('en')" id="lang-en" class="px-2 py-1 rounded-md transition text-zinc-400 hover:text-white">EN</button>
+          <button onclick="setLanguage('ar')" id="lang-ar" class="px-2 py-1 rounded-md transition text-zinc-400 hover:text-white">عربي</button>
+        </div>
+
+        <!-- Primary Book CTA -->
+        <a href="#booking" class="hidden md:inline-flex items-center gap-2 bg-amberWarn hover:bg-amber-400 text-black font-display tracking-wider text-base px-4 py-2 rounded-lg transition shadow-lg shadow-amber-500/20" data-i18n="navCta">
+          REZERVASYON
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION (Animated Stylized Thriller Atmosphere) -->
+  <section class="relative overflow-hidden border-b border-zinc-800/80 pt-10 pb-16 sm:pt-16 sm:pb-24">
+    <!-- Animated Stylized Background Canvas -->
+    <canvas id="heroParticles" class="absolute inset-0 w-full h-full pointer-events-none opacity-45"></canvas>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(220,38,38,0.22),transparent_50%),radial-gradient(circle_at_80%_75%,rgba(245,158,11,0.12),transparent_45%)] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-blood/15 border border-blood/40 text-red-300 text-xs font-mono">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-blood"></span>
+            </span>
+            <span data-i18n="heroBadge">KAYAŞEHİR, İSTANBUL • 60 DAKİKA GERİLİM & BULMACA</span>
+          </div>
+
+          <h1 class="font-display text-5xl sm:text-7xl lg:text-8xl tracking-wide text-white leading-[0.95] uppercase" data-i18n="heroTitle">
+            KAPI KİLİTLENDİ.<br><span class="text-blood">60 DAKİKAN VAR.</span>
+          </h1>
+
+          <p class="text-zinc-300 text-base sm:text-lg max-w-2xl leading-relaxed" data-i18n="heroDesc">
+            İki farklı konsept, gerçek zamanlı bulmacalar ve unutulmaz adrenalin. Şimdiden yerini ayırt, <strong>ön ödeme yapmadan</strong> QR kodunu al, kapıda öde! Üstelik oyun içi gece görüş videon tamamen ücretsiz.
+          </p>
+
+          <!-- Key Trust Badges (Eliminating Customer Confusion Upfront) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+            <div class="bg-surface/90 border border-zinc-800 rounded-xl p-3">
+              <div class="text-amberWarn font-display text-xl tracking-wide">₺1.200</div>
+              <div class="text-xs text-zinc-400 mt-0.5" data-i18n="badgePrice">Kapıda Ödeme</div>
+            </div>
+            <div class="bg-surface/90 border border-zinc-800 rounded-xl p-3">
+              <div class="text-nightGreen font-display text-xl tracking-wide" data-i18n="badgeVideoTitle">ÜCRETSİZ VİDEO</div>
+              <div class="text-xs text-zinc-400 mt-0.5" data-i18n="badgeVideoSub">Bilete Dahil Hatıra</div>
+            </div>
+            <div class="bg-surface/90 border border-zinc-800 rounded-xl p-3">
+              <div class="text-white font-display text-xl tracking-wide" data-i18n="badgeQrTitle">ANINDA QR</div>
+              <div class="text-xs text-zinc-400 mt-0.5" data-i18n="badgeQrSub">Hızlı Giriş Bileti</div>
+            </div>
+            <div class="bg-surface/90 border border-zinc-800 rounded-xl p-3">
+              <div class="text-red-400 font-display text-xl tracking-wide" data-i18n="badgeCancelTitle">ESNEK İPTAL</div>
+              <div class="text-xs text-zinc-400 mt-0.5" data-i18n="badgeCancelSub">48 Saat Öncesine Kadar</div>
+            </div>
+          </div>
+
+          <!-- Hero CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#booking" class="inline-flex items-center justify-center gap-2 bg-blood hover:bg-red-500 text-white font-display tracking-wider text-xl px-7 py-3.5 rounded-xl transition shadow-xl shadow-blood/30">
+              <span data-i18n="heroBtnBook">HEMEN SEANS SEÇ</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#rooms" class="inline-flex items-center justify-center gap-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-xl transition" data-i18n="heroBtnCompare">
+              Odaları Karşılaştır
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Interactive Animated Surveillance Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-surface border border-zinc-800 rounded-2xl p-4 sm:p-5 shadow-2xl relative overflow-hidden">
+            <div class="flex items-center justify-between text-xs font-mono text-zinc-400 mb-3">
+              <span class="flex items-center gap-2 text-red-400 font-bold">
+                <span class="w-2.5 h-2.5 rounded-full bg-blood animate-ping"></span>
+                REC • CAM-01 [LAB 15]
+              </span>
+              <span id="liveClockIstanbul" class="text-zinc-300">IST 15:32:00</span>
+            </div>
+
+            <!-- Stylized Animated Canvas Radar / Blueprint Simulation -->
+            <div class="relative rounded-xl overflow-hidden border border-zinc-800 bg-black aspect-video">
+              <canvas id="heroSimCanvas" class="w-full h-full block"></canvas>
+              <div class="crt-grid absolute inset-0 pointer-events-none"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-mono bg-black/75 backdrop-blur px-3 py-1.5 rounded-lg border border-zinc-800">
+                <span class="text-nightGreen" data-i18n="simStatus">● SİSTEM AKTİF • CANLI İZLEME</span>
+                <span class="text-amberWarn">60:00 MIN</span>
+              </div>
+            </div>
+
+            <!-- Quick Venue Info Strip -->
+            <div class="mt-4 pt-3 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
+              <span>📍 Kayaşehir Merkez, Başakşehir / İstanbul</span>
+              <a href="#venue" class="text-amberWarn hover:underline font-semibold" data-i18n="seeLocation">Konum & Saatler →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: ROOMS & SIDE-BY-SIDE COMPARISON (FR1) -->
+  <section id="rooms" class="py-16 sm:py-24 border-b border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="max-w-3xl mb-10">
+        <span class="text-xs font-mono uppercase tracking-widest text-blood font-bold" data-i18n="roomsEyebrow">01 / ODALARIMIZ</span>
+        <h2 class="font-display text-4xl sm:text-5xl text-white tracking-wide mt-1 uppercase" data-i18n="roomsTitle">İKİ ODA. İKİ FARKLI KADER.</h2>
+        <p class="text-zinc-400 text-sm sm:text-base mt-2" data-i18n="roomsSubtitle">
+          Yaş sınırını, oyuncu sayısını ve zorluk seviyesini karşılaştır; ekibine en uygun odayı seç.
+        </p>
+      </div>
+
+      <!-- 2 Room Cards -->
+      <div class="grid md:grid-cols-2 gap-6 sm:gap-8 mb-10">
+        <!-- LAB 15 CARD -->
+        <div class="room-card bg-surface border border-zinc-800 rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <!-- Stylized Animated SVG Header Banner for Lab 15 -->
+            <div class="relative h-52 bg-gradient-to-br from-red-950 via-zinc-950 to-black p-6 flex flex-col justify-between border-b border-zinc-800 overflow-hidden">
+              <svg class="absolute right-0 bottom-0 w-48 h-48 text-blood/15 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+                <circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+                <path d="M50 20 L65 75 L25 42 L75 42 L35 75 Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              <div class="flex items-center justify-between relative z-10">
+                <span class="px-3 py-1 rounded-full bg-blood/20 border border-blood/50 text-red-300 text-xs font-bold uppercase" data-i18n="labThemeTag">KORKU TEMALI</span>
+                <span class="px-3 py-1 rounded-full bg-zinc-900/90 border border-zinc-700 text-amberWarn text-xs font-mono font-bold">16+ YAŞ</span>
+              </div>
+              <div class="relative z-10">
+                <h3 class="font-display text-4xl text-white tracking-wider">LAB 15</h3>
+                <p class="text-xs sm:text-sm text-red-200/80 mt-1" data-i18n="labShort">Terk edilmiş deney laboratuvarı. Yüksek gerilim, dengeli bulmacalar.</p>
+              </div>
+            </div>
+
+            <div class="p-6 space-y-5">
+              <p class="text-zinc-300 text-sm leading-relaxed" data-i18n="labDesc">
+                Korku atmosferini iliklerine kadar hissetmek isteyen ancak bulmacalarda aşırı tıkanmak istemeyen ekipler için ideal. The Volt'a göre daha kolaydır, ancak karanlık koridorlar ve ani sürprizler nabzını yükseltecek.
+              </p>
+
+              <!-- Specs Grid -->
+              <div class="grid grid-cols-2 gap-3 text-xs">
+                <div class="bg-panel border border-zinc-800/90 rounded-xl p-3">
+                  <span class="text-zinc-500 block" data-i18n="specDifficulty">Zorluk Seviyesi</span>
+                  <span class="text-white font-bold mt-0.5 block" data-i18n="labDiff">★★★☆☆ (Orta / Daha Kolay)</span>
+                </div>
+                <div class="bg-panel border border-zinc-800/90 rounded-xl p-3">
+                  <span class="text-zinc-500 block" data-i18n="specAge">Minimum Yaş</span>
+                  <span class="text-red-400 font-bold mt-0.5 block" data-i18n="labAge">16 Yaş ve Üzeri</span>
+                </div>
+                <div class="bg-panel border border-zinc-800/90 rounded-xl p-3">
+                  <span class="text-zinc-500 block" data-i18n="specPlayers">Grup Kapasitesi</span>
+                  <span class="text-white font-bold mt-0.5 block" data-i18n="labPlayers">2 – 6 Oyuncu</span>
+                </div>
+                <div class="bg-panel border border-zinc-800/90 rounded-xl p-3">
+                  <span class="text-zinc-500 block" data-i18n="specDuration">Oyun Süresi</span>
+                  <span class="text-white font-bold mt-0.5 block" data-i18n="durationVal">1 Saat (60 Dk)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6">
+            <button onclick="selectRoomAndScroll('lab15')" class="w-full py-3.5 rounded-xl bg-blood hover:bg-red-500 text-white font-display tracking-wider text-lg transition flex items-center justify-center gap-2">
+              <span data-i18n="selectLabBtn">LAB 15 İÇİN SEANS SEÇ</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- THE VOLT CARD -->
+        <div class="room-card bg-surface border border-zinc-800 rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <!-- Stylized Animated SVG Header Banner for The Volt -->
+            <div class="relative h-52 bg-gradient-to-br from-amber-950/80 via-zinc-950 to-black p-6 flex flex-col justify-between border-b border-zinc-800 overflow-hidden">
+              <svg class="absolute right-2 bottom-2 w-44 h-44 text-amberWarn/15 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+              <div class="flex items-center justify-between relative z-10">
+                <span class="px-3 py-1 rounded-full bg-amberWarn/20 border border-amberWarn/50 text-amber-300 text-xs font-bold uppercase" data-i18n="voltThemeTag">YÜKSEK ZORLUK • GİZEM</span>
+                <span class="px-3 py-1 rounded-full bg-zinc-900/90 border border-zinc-700 text-nightGreen text-xs font-mono font-bold">13+ YAŞ</span>
+              </div>
+              <div class="relative z-10">
+                <h3 class="font-display text-4xl text-white tracking-wider">THE VOLT</h3>
+                <p class="text-xs sm:text-sm text-amber-200/80 mt-1" data-i18n="voltShort">Yüksek gerilimli bulmaca & kaçış deneyimi. Zekanı sonuna kadar zorla.</p>
+              </div>
+            </div>
+
+            <div class="p-6 space-y-5">
+              <p class="text-zinc-300 text-sm leading-relaxed" data-i18n="voltDesc">
+                Lab 15'e kıyasla çok daha zorlu bulmacalar ve takım koordinasyonu gerektirir. 13 yaş ve üzeri ekipler (en az 3 kişi) için uygundur. Detaylı tema hikayesi yakında güncellenecektir — kaçış ustaları için tasarlandı!
+              </p>
+
+              <!-- Specs Grid -->
+              <div class="grid grid-cols-2 gap-3 text-xs">
+                <div class="bg-panel border border-zinc-800/90 rounded-xl p-3">
+                  <span class="text-zinc-500 block" data-i18n="specDifficulty">Zorluk Seviyesi</span>
+                  <span class="text-amberWarn font-bold mt-0.5 block" data-i18n="voltDiff">★★★★★ (Zor / Usta Seviye)</span>
+                </div>
+                <div class="bg-panel border border-zinc-800/90 rounded-xl p-3">
+                  <span class="text-zinc-500 block" data-i18n="specAge">Minimum Yaş</span>
+                  <span class="text-nightGreen font-bold mt-0.5 block" data-i18n="voltAge">13 Yaş ve Üzeri</span>
+                </div>
+                <div class="bg-panel border border-zinc-800/90 rounded-xl p-3">
+                  <span class="text-zinc-500 block" data-i18n="specPlayers">Grup Kapasitesi</span>
+                  <span class="text-white font-bold mt-0.5 block" data-i18n="voltPlayers">3 – 6 Oyuncu</span>
+                </div>
+                <div class="bg-panel border border-zinc-800/90 rounded-xl p-3">
+                  <span class="text-zinc-500 block" data-i18n="specDuration">Oyun Süresi</span>
+                  <span class="text-white font-bold mt-0.5 block" data-i18n="durationVal">1 Saat (60 Dk)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6">
+            <button onclick="selectRoomAndScroll('volt')" class="w-full py-3.5 rounded-xl bg-amberWarn hover:bg-amber-400 text-black font-display tracking-wider text-lg transition flex items-center justify-center gap-2">
+              <span data-i18n="selectVoltBtn">THE VOLT İÇİN SEANS SEÇ</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Comparison Matrix Table (NFR1 Mobile Responsive) -->
+      <div class="bg-surface border border-zinc-800 rounded-2xl overflow-hidden">
+        <div class="px-5 py-3.5 bg-panel border-b border-zinc-800 flex items-center justify-between">
+          <span class="font-display tracking-wider text-lg text-white uppercase" data-i18n="compTableTitle">HIZLI KARŞILAŞTIRMA TABLOSU</span>
+          <span class="text-xs font-mono text-zinc-400" data-i18n="compTableNote">Tüm odalarda video ücretsizdir</span>
+        </div>
+        <div class="divide-y divide-zinc-800/80 text-xs sm:text-sm">
+          <div class="grid grid-cols-3 p-4 font-bold text-zinc-400 bg-void/40">
+            <div data-i18n="colFeature">Özellik</div>
+            <div class="text-red-400">LAB 15</div>
+            <div class="text-amberWarn">THE VOLT</div>
+          </div>
+          <div class="grid grid-cols-3 p-4">
+            <div class="text-zinc-400" data-i18n="rowTheme">Tema</div>
+            <div class="text-white font-medium" data-i18n="labThemeShort">Korku Temalı</div>
+            <div class="text-white font-medium" data-i18n="voltThemeShort">Gizem / Yüksek Gerilim</div>
+          </div>
+          <div class="grid grid-cols-3 p-4">
+            <div class="text-zinc-400" data-i18n="rowDiff">Zorluk</div>
+            <div class="text-white" data-i18n="labDiffShort">Daha Kolay (Orta)</div>
+            <div class="text-amberWarn font-semibold" data-i18n="voltDiffShort">Daha Zor</div>
+          </div>
+          <div class="grid grid-cols-3 p-4">
+            <div class="text-zinc-400" data-i18n="rowAge">Minimum Yaş</div>
+            <div class="text-white font-bold">16+</div>
+            <div class="text-nightGreen font-bold">13+</div>
+          </div>
+          <div class="grid grid-cols-3 p-4">
+            <div class="text-zinc-400" data-i18n="rowGroup">Kişi Sayısı</div>
+            <div class="text-white">2 – 6</div>
+            <div class="text-white">3 – 6</div>
+          </div>
+          <div class="grid grid-cols-3 p-4">
+            <div class="text-zinc-400" data-i18n="rowPrice">Toplam Ücret</div>
+            <div class="text-white font-bold" id="compPriceLab">₺1.200 (Kapıda)</div>
+            <div class="text-white font-bold" id="compPriceVolt">₺1.200 (Kapıda)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: NIGHT VISION CAMERA & VIDEOS SECTION (Requested by User + Inspired by Screenshot 1 & 2) -->
+  <section id="cameras" class="py-16 sm:py-24 bg-void border-b border-zinc-800/80 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-blood font-bold" data-i18n="camEyebrow">02 / İÇERİDEN GERÇEK GÖRÜNTÜLER</span>
+          <h2 class="font-display text-4xl sm:text-5xl text-white tracking-wide mt-1 uppercase" data-i18n="camTitle">GERÇEK MİSAFİRLER, GERÇEK KAMERA</h2>
+          <p class="text-zinc-400 text-sm sm:text-base mt-2 max-w-2xl" data-i18n="camSubtitle">
+            Oyun sırasında içerideki gece görüş ve kızılötesi kameralarımız en komik ve en korku dolu anlarınızı kaydeder. Üstelik bu video bilete dahildir, ekstra ücret ödemezsiniz!
+          </p>
+        </div>
+
+        <!-- Audio & Effect Controls (Inspired by Screenshot 1) -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="toggleNightVisionFilter()" id="btnEffectToggle" class="px-3.5 py-2 rounded-lg bg-zinc-900 border border-blood/60 text-xs font-mono font-bold text-red-400 flex items-center gap-2 hover:bg-zinc-800 transition">
+            <span class="w-2 h-2 rounded-full bg-blood animate-ping"></span>
+            <span data-i18n="camEffectBtn">● GECE GÖRÜŞ EFEKTİ</span>
+          </button>
+          <button onclick="toggleAmbientAudio()" id="btnAudioToggle" class="px-3.5 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-xs font-mono font-bold text-zinc-300 flex items-center gap-2 hover:bg-zinc-800 transition">
+            <span id="audioIcon">🔇</span>
+            <span id="audioLabel" data-i18n="camSoundOff">SESİ AÇ (GERİLİM)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Video Feed Grid (Animated Procedural Night-Vision & Red-Room Videos + Interactive Clip Switcher) -->
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <!-- Main Active Surveillance Video Player -->
+        <div class="lg:col-span-8 bg-surface border border-zinc-800 rounded-2xl p-3 sm:p-4 shadow-2xl">
+          <div class="relative rounded-xl overflow-hidden bg-black aspect-video border border-zinc-800">
+            <canvas id="cctvVideoCanvas" class="w-full h-full block night-vision transition-all duration-500"></canvas>
+            <div class="crt-grid absolute inset-0 pointer-events-none"></div>
+
+            <!-- CCTV HUD Overlay -->
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between text-xs font-mono pointer-events-none">
+              <div class="bg-black/75 px-2.5 py-1 rounded border border-zinc-800 text-red-400 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-blood animate-pulse"></span>
+                <span id="activeCamBadge">CAM-01 • LAB 15 KORİDOR</span>
+              </div>
+              <div class="bg-black/75 px-2.5 py-1 rounded border border-zinc-800 text-zinc-300" id="cctvTimer">
+                00:42:18:09
+              </div>
+            </div>
+
+            <!-- Bottom Video Caption -->
+            <div class="absolute bottom-3 left-3 right-3 bg-black/80 backdrop-blur-md p-3 rounded-xl border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div class="font-display text-lg text-white tracking-wide" id="activeClipTitle" data-i18n="clip1Title">GECE GÖRÜŞ KAMERASI — KARANLIKTAN ÇIKAN GÖLGE</div>
+                <p class="text-xs text-zinc-400" id="activeClipDesc" data-i18n="clip1Desc">4 kişilik ekip son şifreyi çözerken arkalarındaki kapı açılıyor...</p>
+              </div>
+              <button onclick="triggerJumpScarePulse()" class="shrink-0 px-3 py-1.5 rounded-lg bg-blood/20 hover:bg-blood border border-blood/50 text-xs font-mono text-white transition" data-i18n="replayAlertBtn">
+                ⚡ ANLIK TEPKİ TEKRARI
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Playlist / Camera Channel Selector -->
+        <div class="lg:col-span-4 space-y-3">
+          <div class="text-xs font-mono text-zinc-400 uppercase tracking-wider px-1" data-i18n="camChannelsTitle">KAYITLI KAMERA KANALLARI (İZLE)</div>
+
+          <button onclick="switchCctvClip(0)" id="clipBtn-0" class="w-full text-left p-3.5 rounded-xl bg-panel border-2 border-blood transition flex items-start gap-3">
+            <div class="w-12 h-12 rounded-lg bg-black border border-zinc-700 flex items-center justify-center shrink-0 font-mono text-xs text-nightGreen font-bold">CAM 01</div>
+            <div>
+              <div class="text-sm font-bold text-white" data-i18n="clip1Short">Lab 15 — Gece Görüş Tepkisi</div>
+              <div class="text-xs text-zinc-400 mt-0.5" data-i18n="clip1Meta">Kızılötesi Kayıt • 00:45</div>
+            </div>
+          </button>
+
+          <button onclick="switchCctvClip(1)" id="clipBtn-1" class="w-full text-left p-3.5 rounded-xl bg-surface border border-zinc-800 hover:border-zinc-600 transition flex items-start gap-3">
+            <div class="w-12 h-12 rounded-lg bg-red-950 border border-red-800 flex items-center justify-center shrink-0 font-mono text-xs text-red-400 font-bold">CAM 02</div>
+            <div>
+              <div class="text-sm font-bold text-white" data-i18n="clip2Short">Kırmızı Oda — Panik Anı</div>
+              <div class="text-xs text-zinc-400 mt-0.5" data-i18n="clip2Meta">Kırmızı Filtre Kayıt • 00:38</div>
+            </div>
+          </button>
+
+          <button onclick="switchCctvClip(2)" id="clipBtn-2" class="w-full text-left p-3.5 rounded-xl bg-surface border border-zinc-800 hover:border-zinc-600 transition flex items-start gap-3">
+            <div class="w-12 h-12 rounded-lg bg-amber-950 border border-amber-800 flex items-center justify-center shrink-0 font-mono text-xs text-amberWarn font-bold">CAM 03</div>
+            <div>
+              <div class="text-sm font-bold text-white" data-i18n="clip3Short">The Volt — Son 10 Saniye Kaçışı</div>
+              <div class="text-xs text-zinc-400 mt-0.5" data-i18n="clip3Meta">Lazer & Sayaç Odası • 00:52</div>
+            </div>
+          </button>
+
+          <!-- Free Video Benefit Callout Box -->
+          <div class="p-4 rounded-xl bg-gradient-to-br from-emerald-950/50 to-surface border border-emerald-700/40">
+            <div class="flex items-center gap-2 text-nightGreen font-bold text-sm">
+              <span>🎁</span>
+              <span data-i18n="videoGiftTitle">Oyun Videonuz Ücretsiz Hediye!</span>
+            </div>
+            <p class="text-xs text-zinc-300 mt-1.5 leading-relaxed" data-i18n="videoGiftDesc">
+              Oyun bitiminde ekibinizin en heyecanlı ve komik kamera görüntüleri ek ücret alınmadan sizinle paylaşılır. Sosyal medyada paylaşmaya hazır!
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: RULES OF THE GAME (Inspired by User's Rules Screenshots 6 & 7) -->
+  <section id="rules" class="py-16 sm:py-24 border-b border-zinc-800/80 bg-surface/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="max-w-3xl mb-10">
+        <span class="text-xs font-mono uppercase tracking-widest text-blood font-bold" data-i18n="rulesEyebrow">03 / OYUN KURALLARI & GÜVENLİK</span>
+        <h2 class="font-display text-4xl sm:text-5xl text-white tracking-wide mt-1 uppercase" data-i18n="rulesTitle">İÇERİ GİRMEDEN ÖNCE KURALLAR</h2>
+        <p class="text-zinc-400 text-sm sm:text-base mt-2" data-i18n="rulesSubtitle">
+          Sürpriz yaşamamanız ve herkesin güvenliği için tüm seanslarda geçerli 6 temel kuralımız:
+        </p>
+      </div>
+
+      <!-- 6 Numbered Hexagonal Rules Grid (Inspired by Screenshot 7 + Screenshot 6) -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Rule 1 -->
+        <div class="bg-surface border border-zinc-800 rounded-2xl p-5 flex items-start gap-4 hover:border-blood/50 transition">
+          <div class="hex-badge w-12 h-12 bg-blood text-white font-display text-2xl flex items-center justify-center shrink-0">1</div>
+          <div>
+            <h3 class="font-bold text-white text-base" data-i18n="rule1Title">10–15 Dakika Erken Gelin</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1 leading-relaxed" data-i18n="rule1Desc">
+              Tüm ekipler, oyun brifingi ve QR bilet kontrolü için rezervasyon saatinden en az 10 dakika önce alanda olmalıdır.
+            </p>
+          </div>
+        </div>
+
+        <!-- Rule 2 -->
+        <div class="bg-surface border border-zinc-800 rounded-2xl p-5 flex items-start gap-4 hover:border-blood/50 transition">
+          <div class="hex-badge w-12 h-12 bg-blood text-white font-display text-2xl flex items-center justify-center shrink-0">2</div>
+          <div>
+            <h3 class="font-bold text-white text-base" data-i18n="rule2Title">Geç Kalma & Ek Süre</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1 leading-relaxed" data-i18n="rule2Desc">
+              Seans saatinden sonra gelen oyuncular oyuna alınamayabilir ve geç kalan ekiplere sonraki seansları aksatmamak adına ek süre verilmez.
+            </p>
+          </div>
+        </div>
+
+        <!-- Rule 3 -->
+        <div class="bg-surface border border-zinc-800 rounded-2xl p-5 flex items-start gap-4 hover:border-blood/50 transition">
+          <div class="hex-badge w-12 h-12 bg-blood text-white font-display text-2xl flex items-center justify-center shrink-0">3</div>
+          <div>
+            <h3 class="font-bold text-white text-base" data-i18n="rule3Title">Canlı Aktörlere Dokunmak Yasaktır</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1 leading-relaxed" data-i18n="rule3Desc">
+              İçerideki canlı aktörlere/mankenlere temas etmek kesinlikle yasaktır. Aktörler de size fiziksel zarar vermez; güvenli bir gerilim sunulur.
+            </p>
+          </div>
+        </div>
+
+        <!-- Rule 4 -->
+        <div class="bg-surface border border-zinc-800 rounded-2xl p-5 flex items-start gap-4 hover:border-blood/50 transition">
+          <div class="hex-badge w-12 h-12 bg-blood text-white font-display text-2xl flex items-center justify-center shrink-0">4</div>
+          <div>
+            <h3 class="font-bold text-white text-base" data-i18n="rule4Title">60 Dakika & Acil Çıkış Hakkı</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1 leading-relaxed" data-i18n="rule4Desc">
+              Oyun 60 dakika sürer. İsterseniz ipucu talep edebilirsiniz. Devam edemeyeceğinizi hissederseniz içerideki <strong>"Çıkmak İstiyorum"</strong> işaretini vererek dilediğiniz an çıkabilirsiniz.
+            </p>
+          </div>
+        </div>
+
+        <!-- Rule 5 -->
+        <div class="bg-surface border border-zinc-800 rounded-2xl p-5 flex items-start gap-4 hover:border-blood/50 transition">
+          <div class="hex-badge w-12 h-12 bg-blood text-white font-display text-2xl flex items-center justify-center shrink-0">5</div>
+          <div>
+            <h3 class="font-bold text-white text-base" data-i18n="rule5Title">Telefon & Kişisel Çekim Yasaktır</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1 leading-relaxed" data-i18n="rule5Desc">
+              Bulmacaların gizliliği için içeride cep telefonu veya kamera kullanmak yasaktır. Merak etmeyin, profesyonel kameralarımız sizin yerinize ücretsiz çekim yapar!
+            </p>
+          </div>
+        </div>
+
+        <!-- Rule 6 -->
+        <div class="bg-surface border border-zinc-800 rounded-2xl p-5 flex items-start gap-4 hover:border-blood/50 transition">
+          <div class="hex-badge w-12 h-12 bg-blood text-white font-display text-2xl flex items-center justify-center shrink-0">6</div>
+          <div>
+            <h3 class="font-bold text-white text-base" data-i18n="rule6Title">Fiziksel Güç Değil, Zeka & Eşya Koruma</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1 leading-relaxed" data-i18n="rule6Desc">
+              Hiçbir bulmaca kaba kuvvet gerektirmez. Oyun alanındaki hiçbir eşyaya zarar vermemeniz ve ipuçlarını dışarı çıkarmamanız gerekir.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Age & WhatsApp Pre-check Banner (From Screenshot 6 bottom line) -->
+      <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-panel border border-zinc-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">🛡️</span>
+          <p class="text-xs sm:text-sm text-zinc-300" data-i18n="rulesAgeHelp">
+            <strong>Yaşına uygun odadan emin değil misin?</strong> Lab 15 (16+) veya The Volt (13+) seçimi yapmadan önce bize tek tıkla yazabilirsin.
+          </p>
+        </div>
+        <a href="#venue" class="shrink-0 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition" data-i18n="askWhatsappBtn">
+          💬 WhatsApp'tan Sor
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: CLIENT EXPECTATION & TRANSPARENCY HUB ("No Surprises" Section) -->
+  <section id="expect" class="py-16 sm:py-24 border-b border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="max-w-3xl mb-10">
+        <span class="text-xs font-mono uppercase tracking-widest text-amberWarn font-bold" data-i18n="expectEyebrow">04 / ŞEFFAF BİLGİLENDİRME & AVANTAJLAR</span>
+        <h2 class="font-display text-4xl sm:text-5xl text-white tracking-wide mt-1 uppercase" data-i18n="expectTitle">"BİLMİYORDUK" DEMEYİN DİYE HER ŞEY AÇIK</h2>
+        <p class="text-zinc-400 text-sm sm:text-base mt-2" data-i18n="expectSubtitle">
+          Müşterilerimizin kapıya geldiğinde hiçbir sürprizle karşılaşmaması için ödeme, kostüm, iptal ve giriş detaylarını tek yerde topladık.
+        </p>
+      </div>
+
+      <!-- 4 Transparency Cards -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+        <div class="bg-surface border border-zinc-800 rounded-2xl p-5">
+          <div class="w-10 h-10 rounded-xl bg-amberWarn/15 text-amberWarn flex items-center justify-center text-xl mb-3">💳</div>
+          <h3 class="font-bold text-white text-base" data-i18n="exp1Title">Online Ön Ödeme Yok</h3>
+          <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed" data-i18n="exp1Desc">
+            Web sitemizden saniyeler içinde ücretsiz rezervasyon yaparsınız. Ödemeyi mekana geldiğinizde kapıda gerçekleştirirsiniz.
+          </p>
+        </div>
+
+        <div class="bg-surface border border-zinc-800 rounded-2xl p-5">
+          <div class="w-10 h-10 rounded-xl bg-nightGreen/15 text-nightGreen flex items-center justify-center text-xl mb-3">🎥</div>
+          <h3 class="font-bold text-white text-base" data-i18n="exp2Title">Ücretsiz Oyun Videosu</h3>
+          <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed" data-i18n="exp2Desc">
+            Diğer mekanların aksine oyun içi kamera kayıtlarınız için ekstra ücret istemiyoruz. Bilet fiyatına tamamen dahildir!
+          </p>
+        </div>
+
+        <div class="bg-surface border border-zinc-800 rounded-2xl p-5">
+          <div class="w-10 h-10 rounded-xl bg-blood/15 text-red-400 flex items-center justify-center text-xl mb-3">🧥</div>
+          <h3 class="font-bold text-white text-base" data-i18n="exp3Title">Ücretsiz Kostüm Seçeneği</h3>
+          <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed" data-i18n="exp3Desc">
+            Rezervasyon sırasında "Kostümlü" veya "Kostümsüz" seçim yapabilirsiniz. Kostümleri biz veriyoruz, ek ücret yoktur.
+          </p>
+        </div>
+
+        <div class="bg-surface border border-zinc-800 rounded-2xl p-5">
+          <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center text-xl mb-3">🔄</div>
+          <h3 class="font-bold text-white text-base" data-i18n="exp4Title">Kolay İptal & Değişiklik</h3>
+          <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed" data-i18n="exp4Desc">
+            Planınız mı değişti? Seansa 48 saat kalaya kadar iptal edebilir, <span id="policyTextInline">24 saat</span> kalaya kadar saatinizi online değiştirebilirsiniz.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive FAQ Accordion (Inspired by Screenshot 5) -->
+      <div class="bg-surface border border-zinc-800 rounded-2xl overflow-hidden">
+        <div class="px-6 py-4 bg-panel border-b border-zinc-800">
+          <h3 class="font-display text-2xl text-white tracking-wide uppercase" data-i18n="faqTitle">SIKÇA SORULAN SORULAR (SSS)</h3>
+        </div>
+        <div class="divide-y divide-zinc-800" id="faqContainer">
+          <!-- Populated dynamically in TR / EN / AR -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: END-TO-END ONLINE BOOKING ENGINE (FR2 - FR10, NFR1) -->
+  <section id="booking" class="py-16 sm:py-24 border-b border-zinc-800/80 bg-gradient-to-b from-void via-surface/50 to-void">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-blood font-bold" data-i18n="bookEyebrow">05 / ONLINE REZERVASYON</span>
+          <h2 class="font-display text-4xl sm:text-5xl text-white tracking-wide mt-1 uppercase" data-i18n="bookTitle">SEANSINI SEÇ, QR KODUNU AL</h2>
+          <p class="text-zinc-400 text-sm sm:text-base mt-2" data-i18n="bookSubtitle">
+            İstanbul saatine göre müsait seansları seçin. Çift rezervasyon korumalı anlık onay sistemi.
+          </p>
+        </div>
+        <button onclick="openMyPassesModal()" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-amberWarn/50 text-amberWarn text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+          <span>🎟️</span>
+          <span data-i18n="manageExistingBtn">Mevcut Rezervasyonumu Yönet / QR Bul</span>
+        </button>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- LEFT: STEP-BY-STEP BOOKING FORM (7 Cols) -->
+        <div class="lg:col-span-7 bg-surface border border-zinc-800 rounded-2xl p-5 sm:p-8 shadow-2xl space-y-6">
+
+          <!-- Step 1: Select Room -->
+          <div>
+            <label class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2.5" data-i18n="step1Label">1. ODA SEÇİMİ</label>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" onclick="setBookingRoom('lab15')" id="roomTab-lab15" class="p-4 rounded-xl border-2 border-blood bg-blood/10 text-left transition">
+                <div class="flex items-center justify-between">
+                  <span class="font-display text-2xl text-white tracking-wide">LAB 15</span>
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-blood text-white">16+</span>
+                </div>
+                <div class="text-xs text-zinc-300 mt-1" data-i18n="tabLabMeta">Korku • 2–6 Kişi • Daha Kolay</div>
+              </button>
+
+              <button type="button" onclick="setBookingRoom('volt')" id="roomTab-volt" class="p-4 rounded-xl border border-zinc-800 bg-panel hover:border-zinc-600 text-left transition">
+                <div class="flex items-center justify-between">
+                  <span class="font-display text-2xl text-white tracking-wide">THE VOLT</span>
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-nightGreen text-black font-bold">13+</span>
+                </div>
+                <div class="text-xs text-zinc-400 mt-1" data-i18n="tabVoltMeta">Zorlu • 3–6 Kişi • Usta Seviye</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Select Date & Time Slot (FR2) -->
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="bookingDate" class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2" data-i18n="step2DateLabel">2. TARİH SEÇİN</label>
+              <input type="date" id="bookingDate" onchange="renderTimeSlots()" class="w-full bg-panel border border-zinc-700 focus:border-blood rounded-xl px-4 py-3 text-sm text-white outline-none transition" />
+              <p class="text-[11px] text-zinc-500 mt-1.5" data-i18n="dateHint">İpucu: Yarın veya ertesi günü seçerek tüm boş seansları görebilirsiniz.</p>
+            </div>
+
+            <div>
+              <label for="playerCount" class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2" data-i18n="step2PlayersLabel">3. OYUNCU SAYISI</label>
+              <select id="playerCount" onchange="updatePriceSummary()" class="w-full bg-panel border border-zinc-700 focus:border-blood rounded-xl px-4 py-3 text-sm text-white outline-none transition">
+                <!-- Populated dynamically based on room limits (2-6 or 3-6) -->
+              </select>
+              <p class="text-[11px] text-amberWarn mt-1.5" id="roomLimitHint">Lab 15 için en az 2, en fazla 6 oyuncu.</p>
+            </div>
+          </div>
+
+          <!-- Available Sessions Grid (FR2) -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-xs font-mono uppercase tracking-wider text-zinc-400" data-i18n="step2SlotLabel">4. MÜSAİT SEANS SAATİ (İSTANBUL SAATİ)</label>
+              <span class="text-[11px] font-mono text-zinc-500">12:00 – 22:00</span>
+            </div>
+
+            <div id="fullyBookedBanner" class="hidden p-4 rounded-xl bg-blood/15 border border-blood/50 text-red-200 text-xs sm:text-sm mb-3">
+              ⚠️ <strong data-i18n="fullDayTitle">Bu tarih için tüm seanslar doludur!</strong> <span data-i18n="fullDayDesc">Lütfen yukarıdan başka bir tarih veya diğer odayı seçin.</span>
+            </div>
+
+            <div id="timeSlotsGrid" class="grid grid-cols-3 sm:grid-cols-5 gap-2.5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Costume Choice (Inspired by Screenshot 4) -->
+          <div>
+            <label class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2" data-i18n="costumeLabel">5. KOSTÜM TERCİHİ (İSTEĞE BAĞLI • ÜCRETSİZ)</label>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" onclick="setCostume('costumed')" id="costume-costumed" class="p-3.5 rounded-xl border-2 border-amberWarn bg-amberWarn/10 text-left transition">
+                <div class="font-display text-lg text-white tracking-wide" data-i18n="costumeYesTitle">KOSTÜMLÜ</div>
+                <div class="text-xs text-zinc-300 mt-0.5" data-i18n="costumeYesDesc">Kostümü biz veriyoruz, ek ücret yok. Hikayenin içine gir.</div>
+              </button>
+              <button type="button" onclick="setCostume('none')" id="costume-none" class="p-3.5 rounded-xl border border-zinc-800 bg-panel hover:border-zinc-600 text-left transition">
+                <div class="font-display text-lg text-white tracking-wide" data-i18n="costumeNoTitle">KOSTÜMSÜZ</div>
+                <div class="text-xs text-zinc-400 mt-0.5" data-i18n="costumeNoDesc">Kendi günlük kıyafetinle gir.</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Customer Contact Details + WhatsApp Reminder (FR3 & FR4) -->
+          <div class="space-y-4 pt-3 border-t border-zinc-800">
+            <div class="grid sm:grid-cols-3 gap-3.5">
+              <div>
+                <label for="customerName" class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5" data-i18n="nameLabel">AD SOYAD (EKİP SORUMLUSU) *</label>
+                <input type="text" id="customerName" placeholder="Örn: Ahmet Yılmaz" class="w-full bg-panel border border-zinc-700 focus:border-blood rounded-xl px-3.5 py-3 text-sm text-white outline-none transition" />
+              </div>
+              <div>
+                <label for="customerEmail" class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1.5" data-i18n="emailLabel">E-POSTA ADRESİ (QR KOD) *</label>
+                <input type="email" id="customerEmail" placeholder="ornek@email.com" class="w-full bg-panel border border-zinc-700 focus:border-blood rounded-xl px-3.5 py-3 text-sm text-white outline-none transition" />
+              </div>
+              <div>
+                <label for="customerWhatsapp" class="block text-xs font-mono uppercase tracking-wider text-nightGreen mb-1.5" data-i18n="whatsappLabel">WHATSAPP NUMARANIZ *</label>
+                <input type="tel" id="customerWhatsapp" placeholder="+90 5XX XXX XX XX" class="w-full bg-panel border border-emerald-700/60 focus:border-nightGreen rounded-xl px-3.5 py-3 text-sm text-white outline-none transition" />
+              </div>
+            </div>
+
+            <!-- WhatsApp Number Reminder Callout -->
+            <div class="p-3.5 rounded-xl bg-emerald-950/35 border border-emerald-700/40 flex items-start gap-3 text-xs text-emerald-100">
+              <span class="text-lg shrink-0">📲</span>
+              <div data-i18n="whatsappReminderBox">
+                <strong>WhatsApp Hatırlatması:</strong> Lütfen aktif kullandığınız WhatsApp numaranızı doğru girdiğinizden emin olun! Oyun öncesi seans hatırlatmanız, konum pinimiz ve <strong>ücretsiz oyun içi gece görüş videonuz</strong> bu WhatsApp numarasına gönderilecektir.
+              </div>
+            </div>
+          </div>
+
+          <!-- Mandatory Age & Rules Confirmation Checkbox (FR4) -->
+          <div class="space-y-2.5 bg-panel/80 p-4 rounded-xl border border-zinc-800">
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" id="ageConfirmCheck" class="mt-1 w-4 h-4 accent-blood rounded cursor-pointer" />
+              <span class="text-xs sm:text-sm text-zinc-200 leading-snug" id="ageConfirmText">
+                Gruptaki <strong>her oyuncunun</strong> seçilen oda için minimum yaş sınırını (<span class="text-red-400 font-bold">16 yaş</span>) karşıladığını onaylıyorum.
+              </span>
+            </label>
+          </div>
+
+          <!-- Validation Error Box -->
+          <div id="bookingErrorBox" class="hidden p-3.5 rounded-xl bg-red-950/80 border border-blood text-red-200 text-xs sm:text-sm font-medium"></div>
+
+          <!-- Submit Button -->
+          <button type="button" onclick="submitBooking()" class="w-full py-4 rounded-xl bg-blood hover:bg-red-500 text-white font-display tracking-wider text-2xl transition shadow-xl shadow-blood/30 flex items-center justify-center gap-2">
+            <span data-i18n="confirmBookingBtn">REZERVASYONU ONAYLA & QR KODU OLUŞTUR</span>
+          </button>
+        </div>
+
+        <!-- RIGHT: LIVE SUMMARY & GUARANTEE CARD (5 Cols) -->
+        <div class="lg:col-span-5 space-y-5 lg:sticky lg:top-24">
+          <div class="bg-surface border border-zinc-800 rounded-2xl p-6 shadow-xl">
+            <div class="flex items-center justify-between border-b border-zinc-800 pb-4">
+              <h3 class="font-display text-2xl text-white tracking-wide uppercase" data-i18n="summaryTitle">REZERVASYON ÖZETİ</h3>
+              <span class="px-2.5 py-1 rounded bg-nightGreen/15 text-nightGreen text-xs font-mono font-bold" data-i18n="payAtDoorBadge">KAPIDA ÖDEME</span>
+            </div>
+
+            <div class="py-4 space-y-3 text-sm border-b border-zinc-800">
+              <div class="flex justify-between">
+                <span class="text-zinc-400" data-i18n="sumRoom">Seçilen Oda:</span>
+                <span class="font-bold text-white" id="sumRoomVal">LAB 15 (16+)</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-zinc-400" data-i18n="sumDate">Tarih:</span>
+                <span class="font-mono text-white" id="sumDateVal">—</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-zinc-400" data-i18n="sumTime">Seans Saati (İstanbul):</span>
+                <span class="font-mono text-amberWarn font-bold" id="sumTimeVal">Seçilmedi</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-zinc-400" data-i18n="sumPlayers">Oyuncu Sayısı:</span>
+                <span class="text-white font-semibold" id="sumPlayersVal">2 Oyuncu</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-zinc-400" data-i18n="sumCostume">Kostüm:</span>
+                <span class="text-zinc-200" id="sumCostumeVal">Kostümlü (Ücretsiz)</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-zinc-400" data-i18n="sumVideo">Oyun İçi Gece Görüş Videosu:</span>
+                <span class="text-nightGreen font-bold" data-i18n="freeIncluded">DAHİL (₺0)</span>
+              </div>
+            </div>
+
+            <!-- Total Price (FR6) -->
+            <div class="pt-4">
+              <div class="flex items-baseline justify-between">
+                <span class="text-zinc-300 font-semibold" data-i18n="sumTotalLabel">Kapıda Ödenecek Toplam:</span>
+                <span class="font-display text-4xl text-amberWarn tracking-wide" id="sumTotalPrice">₺1.200</span>
+              </div>
+              <p class="text-xs text-zinc-400 mt-1" id="sumPricingNote" data-i18n="sumPriceNote">
+                Şimdi online ödeme alınmaz. Ödemeyi oyun öncesi Kayaşehir şubemizde yaparsınız.
+              </p>
+            </div>
+          </div>
+
+          <!-- Instant QR & Policy Reminder Box -->
+          <div class="bg-panel border border-zinc-800 rounded-2xl p-5 space-y-2.5 text-xs text-zinc-300">
+            <div class="font-bold text-white flex items-center gap-2">
+              <span>📲</span>
+              <span data-i18n="qrBoxTitle">QR Kodunuz Nasıl Teslim Edilir?</span>
+            </div>
+            <p class="text-zinc-400 leading-relaxed" data-i18n="qrBoxDesc">
+              Onayladığınız anda <strong>QR Giriş Biletiniz</strong> ekranda açılır, cihazınıza tek tıkla kaydedilir ve e-posta adresinize gönderilir. Ayrıca üst menüdeki <strong>"QR Biletim"</strong> butonundan her zaman erişebilirsiniz.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- LARGE GROUPS & ORGANIZATIONS BANNER (7+ Players / Corporate / Schools / Events) -->
+      <div id="groups" class="mt-14 bg-gradient-to-br from-panel via-surface to-red-950/30 border border-amberWarn/40 rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+        <div class="grid lg:grid-cols-12 gap-6 items-center relative z-10">
+          <div class="lg:col-span-8 space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amberWarn/15 border border-amberWarn/40 text-amberWarn text-xs font-mono font-bold">
+              <span>👥</span>
+              <span data-i18n="groupEyebrow">7+ KİŞİLİK BÜYÜK GRUPLAR, OKULLAR & ŞİRKET ORGANİZASYONLARI</span>
+            </div>
+            <h3 class="font-display text-3xl sm:text-4xl text-white tracking-wide uppercase" data-i18n="groupTitle">
+              6 KİŞİDEN FAZLA MISINIZ? ÖZEL TURNUVA & ETKİNLİK PLANLAYALIM!
+            </h3>
+            <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed max-w-3xl" data-i18n="groupDesc">
+              Standart seanslarımız oda başına en fazla 6 kişiliktir. Ancak <strong>7 kişi ve üzeri arkadaş grupları, doğum günü kutlamaları, okul gezileri ve kurumsal takım etkinlikleri</strong> için <strong>Lab 15</strong> ve <strong>The Volt</strong> odalarını eş zamanlı veya ardışık özel seanslarla size kapatabiliyoruz.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1 text-xs text-zinc-300 font-medium">
+              <span class="px-3 py-1.5 rounded-lg bg-void/70 border border-zinc-800" data-i18n="groupPerk1">🏆 İki Oda Eş Zamanlı Rekabet</span>
+              <span class="px-3 py-1.5 rounded-lg bg-void/70 border border-zinc-800" data-i18n="groupPerk2">🎂 Doğum Günü & Özel Sürpriz Kurgu</span>
+              <span class="px-3 py-1.5 rounded-lg bg-void/70 border border-zinc-800" data-i18n="groupPerk3">🏢 Kurumsal & Okul Toplu Rezervasyonu</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col gap-3">
+            <a href="https://wa.me/905000000000?text=Merhaba%20Locked%20In%2C%20b%C3%BCy%C3%BCk%20grup%20%2F%20organizasyon%20rezervasyonu%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-display tracking-wider text-lg flex items-center justify-center gap-2.5 transition shadow-lg shadow-emerald-600/20">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span data-i18n="groupWhatsappBtn">WHATSAPP İLE ORGANİZASYON YAZ</span>
+            </a>
+            <a href="tel:+905000000000" class="w-full py-3 px-5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white font-mono text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition">
+              <span>📞</span>
+              <span data-i18n="groupCallBtn">HEMEN ARA: +90 (5XX) XXX XX XX</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: VENUE, LOCATION, SOCIAL MEDIA & FOOTER -->
+  <footer id="venue" class="bg-surface pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 pb-12 border-b border-zinc-800">
+        <!-- Col 1: Brand & Social Icons (Ready to connect later) -->
+        <div class="space-y-4">
+          <div class="font-display text-3xl text-white tracking-wider">LOCKED IN</div>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed" data-i18n="footerBio">
+            Kayaşehir, İstanbul'un yeni nesil korku ve kaçış oyunu deneyimi. Lab 15 ve The Volt odalarıyla ekibini test et!
+          </p>
+          <!-- Social Media Icons (Ready for account links later) -->
+          <div>
+            <span class="text-[11px] font-mono text-zinc-500 uppercase block mb-2" data-i18n="socialLabel">SOSYAL MEDYA (YAKINDA BAĞLANACAK)</span>
+            <div class="flex items-center gap-2.5">
+              <!-- Instagram -->
+              <a href="#social-instagram" onclick="showSocialToast('Instagram')" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-panel border border-zinc-700 hover:border-blood hover:text-blood text-zinc-300 flex items-center justify-center transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </a>
+              <!-- TikTok -->
+              <a href="#social-tiktok" onclick="showSocialToast('TikTok')" aria-label="TikTok" class="w-10 h-10 rounded-xl bg-panel border border-zinc-700 hover:border-blood hover:text-blood text-zinc-300 flex items-center justify-center transition">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              </a>
+              <!-- YouTube -->
+              <a href="#social-youtube" onclick="showSocialToast('YouTube')" aria-label="YouTube" class="w-10 h-10 rounded-xl bg-panel border border-zinc-700 hover:border-blood hover:text-blood text-zinc-300 flex items-center justify-center transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+              </a>
+              <!-- WhatsApp -->
+              <a href="#social-whatsapp" onclick="showSocialToast('WhatsApp')" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-panel border border-zinc-700 hover:border-nightGreen hover:text-nightGreen text-zinc-300 flex items-center justify-center transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 2: Venue Address & Directions (Inspired by Screenshot 8) -->
+        <div class="space-y-3">
+          <h4 class="font-display text-xl text-white tracking-wide uppercase" data-i18n="venueHeading">KONUM & İLETİŞİM</h4>
+          <p class="text-sm text-zinc-300">📍 Kayaşehir Merkez, Başakşehir / İstanbul <span class="text-xs text-zinc-500 block">(Tam açık adres müşteri onayıyla güncellenecek)</span></p>
+          <p class="text-sm text-zinc-300 font-mono">📞 +90 (5XX) XXX XX XX</p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <a href="https://maps.google.com/?q=Kayasehir+Basaksehir+Istanbul" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg bg-panel border border-zinc-700 hover:border-white text-xs font-display tracking-wider text-white transition" data-i18n="directionsBtn">
+              YOL TARİFİ
+            </a>
+            <a href="https://maps.google.com/?q=Kayasehir+Basaksehir+Istanbul" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg bg-panel border border-zinc-700 hover:border-amberWarn text-xs font-display tracking-wider text-amberWarn transition" data-i18n="reviewsBtn">
+              GOOGLE YORUMLARI
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 3: Opening Hours -->
+        <div class="space-y-3">
+          <h4 class="font-display text-xl text-white tracking-wide uppercase" data-i18n="hoursHeading">ÇALIŞMA SAATLERİ</h4>
+          <div class="text-sm text-zinc-300 space-y-1.5">
+            <div class="flex justify-between border-b border-zinc-800 pb-1.5">
+              <span class="text-zinc-400" data-i18n="daysLabel">Çalışma Günleri:</span>
+              <span class="font-semibold text-white" data-i18n="daysVal">Her Gün Açık</span>
+            </div>
+            <div class="flex justify-between border-b border-zinc-800 pb-1.5">
+              <span class="text-zinc-400" data-i18n="hoursLabel">Saatler:</span>
+              <span class="font-mono text-amberWarn font-bold">12:00 – 22:00</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-zinc-400" data-i18n="lastGameLabel">Son Seans Başlangıcı:</span>
+              <span class="font-mono text-white">21:00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 4: Client Demo & Staff Admin Drawer Trigger -->
+        <div class="space-y-3">
+          <h4 class="font-display text-xl text-white tracking-wide uppercase" data-i18n="adminHeading">PERSONEL & DEMO PANELİ</h4>
+          <p class="text-xs text-zinc-400 leading-relaxed" data-i18n="adminDesc">
+            Müşteri sunumu veya personel slot kapatma / QR kontrol işlemleri için yönetim panelini açın.
+          </p>
+          <button onclick="openAdminModal()" class="w-full py-2.5 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-mono text-zinc-200 flex items-center justify-center gap-2 transition">
+            <span>⚙️</span>
+            <span data-i18n="openAdminBtn">Yönetici & Ayarlar Paneli</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+        <span>© 2026 Locked In Escape Rooms — Kayaşehir, İstanbul.</span>
+        <span class="font-mono">Localhost Full-Stack Ready • FR1–FR10 & NFR1</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: INSTANT QR CONFIRMATION PASS (FR7 & FR8 - SUPER EASY TO FIND) -->
+  <!-- ===================================================================== -->
+  <div id="qrSuccessModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-surface border-2 border-nightGreen/60 rounded-2xl max-w-md w-full p-6 shadow-2xl relative my-auto">
+      <button onclick="closeQrSuccessModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center">✕</button>
+
+      <div class="text-center space-y-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-nightGreen/15 text-nightGreen text-xs font-mono font-bold">
+          ✓ REZERVASYON ONAYLANDI
+        </span>
+        <h3 class="font-display text-3xl text-white tracking-wide" data-i18n="qrModalTitle">QR GİRİŞ BİLETİNİZ HAZIR!</h3>
+        <p class="text-xs text-zinc-400" data-i18n="qrModalSub">
+          Bu QR kodu mekana girişte görevliye gösterin. E-posta adresinize de gönderildi ve cihazınıza kaydedildi.
+        </p>
+      </div>
+
+      <!-- Scannable QR Card -->
+      <div class="my-5 bg-white text-black rounded-2xl p-5 flex flex-col items-center shadow-inner">
+        <div class="text-[11px] font-mono font-bold tracking-widest text-zinc-500 uppercase mb-2">LOCKED IN • KAYAŞEHİR</div>
+        <div id="qrcodeContainer" class="p-2 bg-white rounded-xl"></div>
+        <div id="qrRefCode" class="font-mono font-black text-lg tracking-wider mt-2 text-black">LKD-84920</div>
+        <div id="qrSummaryLine" class="text-xs font-semibold text-zinc-700 text-center mt-1">LAB 15 • 2026-12-01 • 18:00</div>
+      </div>
+
+      <!-- Ticket Details -->
+      <div class="bg-panel border border-zinc-800 rounded-xl p-3.5 text-xs space-y-1.5 mb-4" id="qrTicketDetails"></div>
+
+      <!-- Download / Print / Manage Buttons -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="downloadQrImage()" class="py-2.5 px-3 rounded-xl bg-nightGreen hover:bg-emerald-400 text-black font-bold text-xs flex items-center justify-center gap-1.5 transition">
+          <span>⬇️</span>
+          <span data-i18n="downloadQrBtn">QR Kodu İndir</span>
+        </button>
+        <button onclick="closeQrSuccessModal(); openMyPassesModal();" class="py-2.5 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+          <span>🎟️</span>
+          <span data-i18n="allTicketsBtn">Tüm Biletlerim</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: MY QR TICKETS / CANCEL (FR9) / RESCHEDULE (FR10)              -->
+  <!-- ===================================================================== -->
+  <div id="myPassesModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-surface border border-zinc-700 rounded-2xl max-w-2xl w-full p-6 shadow-2xl relative my-auto max-h-[90vh] overflow-y-auto">
+      <button onclick="closeMyPassesModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center">✕</button>
+
+      <h3 class="font-display text-3xl text-white tracking-wide" data-i18n="myPassesTitle">QR BİLETLERİM & REZERVASYON YÖNETİMİ</h3>
+      <p class="text-xs text-zinc-400 mt-1" data-i18n="myPassesDesc">
+        Kayıtlı QR biletinizi görüntüleyebilir, 48 saat öncesine kadar iptal edebilir veya saatinizi değiştirebilirsiniz.
+      </p>
+
+      <!-- Lookup by Reference or Email -->
+      <div class="mt-4 flex gap-2">
+        <input type="text" id="lookupInput" placeholder="Referans Kodu (Örn: LKD-...) veya E-posta" class="flex-1 bg-panel border border-zinc-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white outline-none focus:border-amberWarn" />
+        <button onclick="renderSavedBookings()" class="px-4 py-2.5 rounded-xl bg-amberWarn text-black font-bold text-xs sm:text-sm" data-i18n="searchBtn">Bul</button>
+      </div>
+
+      <!-- Bookings List -->
+      <div id="savedBookingsList" class="mt-5 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: RESCHEDULE ATOMIC FLOW (FR10)                                 -->
+  <!-- ===================================================================== -->
+  <div id="rescheduleModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-surface border border-amberWarn/50 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="closeRescheduleModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center">✕</button>
+      <h3 class="font-display text-2xl text-white tracking-wide" data-i18n="reschedTitle">SEANS SAATİNİ DEĞİŞTİR</h3>
+      <p class="text-xs text-zinc-400 mt-1" data-i18n="reschedNote">
+        Yeni seans onaylanana kadar mevcut rezervasyonunuz korunur.
+      </p>
+      <div class="mt-4 space-y-3">
+        <div>
+          <label class="text-xs text-zinc-400 block mb-1" data-i18n="newDateLabel">Yeni Tarih</label>
+          <input type="date" id="reschedDate" onchange="populateReschedTimes()" class="w-full bg-panel border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+        </div>
+        <div>
+          <label class="text-xs text-zinc-400 block mb-1" data-i18n="newTimeLabel">Yeni Müsait Saat</label>
+          <select id="reschedTime" class="w-full bg-panel border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white"></select>
+        </div>
+        <div id="reschedError" class="hidden text-xs text-red-400"></div>
+        <button onclick="confirmReschedule()" class="w-full py-3 rounded-xl bg-amberWarn hover:bg-amber-400 text-black font-display text-lg tracking-wider transition" data-i18n="confirmReschedBtn">
+          YENİ SEANSI ONAYLA
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: STAFF & CLIENT PITCH ADMIN PANEL                             -->
+  <!-- ===================================================================== -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-surface border border-zinc-700 rounded-2xl max-w-xl w-full p-6 shadow-2xl relative my-auto">
+      <button onclick="closeAdminModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center">✕</button>
+      <h3 class="font-display text-2xl text-white tracking-wide">LOCKED IN — PERSONEL & MÜŞTERİ SUNUM AYARLARI</h3>
+      <p class="text-xs text-zinc-400 mt-1">Müşterinin onaylayacağı açık maddeleri canlı olarak test edin veya telefonla gelen rezervasyon için slot kapatın.</p>
+
+      <div class="mt-5 space-y-4 text-xs sm:text-sm">
+        <div class="bg-panel p-4 rounded-xl border border-zinc-800 flex items-center justify-between gap-4">
+          <div>
+            <div class="font-bold text-white">Fiyatlandırma Modeli (₺1.200)</div>
+            <div class="text-xs text-zinc-400">Grup başı sabit ₺1.200 veya kişi başı ₺1.200</div>
+          </div>
+          <select id="adminPriceMode" onchange="applyAdminSettings()" class="bg-surface border border-zinc-700 rounded-lg px-3 py-2 text-xs text-white">
+            <option value="group">Grup Başı Sabit (₺1.200)</option>
+            <option value="person">Kişi Başı (₺1.200 x Kişi)</option>
+          </select>
+        </div>
+
+        <div class="bg-panel p-4 rounded-xl border border-zinc-800 flex items-center justify-between gap-4">
+          <div>
+            <div class="font-bold text-white">Seans Değişiklik (Reschedule) Sınırı</div>
+            <div class="text-xs text-zinc-400">İptal sınırı 48 saattir; değişiklik 24 veya 48 saat seçilebilir</div>
+          </div>
+          <select id="adminReschedHours" onchange="applyAdminSettings()" class="bg-surface border border-zinc-700 rounded-lg px-3 py-2 text-xs text-white">
+            <option value="24">24 Saat Önce</option>
+            <option value="48">48 Saat Önce</option>
+          </select>
+        </div>
+
+        <!-- Staff Manual Block Slot -->
+        <div class="bg-panel p-4 rounded-xl border border-zinc-800 space-y-2.5">
+          <div class="font-bold text-white">Personel Manuel Slot Kapatma (Telefon Rezervasyonu / Bakım)</div>
+          <div class="grid grid-cols-3 gap-2">
+            <select id="blockRoom" class="bg-surface border border-zinc-700 rounded-lg px-2.5 py-2 text-xs text-white">
+              <option value="lab15">Lab 15</option>
+              <option value="volt">The Volt</option>
+            </select>
+            <input type="date" id="blockDate" class="bg-surface border border-zinc-700 rounded-lg px-2.5 py-2 text-xs text-white" />
+            <select id="blockTime" class="bg-surface border border-zinc-700 rounded-lg px-2.5 py-2 text-xs text-white">
+              <option>12:00</option><option>13:30</option><option>15:00</option>
+              <option>16:30</option><option>18:00</option><option>19:30</option><option>21:00</option>
+            </select>
+          </div>
+          <button onclick="staffBlockSlot()" class="w-full py-2 rounded-lg bg-blood hover:bg-red-500 text-white font-bold text-xs transition">
+            Seçili Seansı Kapat (Dolu Göster)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden bg-zinc-900 border border-amberWarn/60 text-white px-4 py-3 rounded-xl shadow-2xl text-xs sm:text-sm font-medium max-w-sm"></div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC (3 Languages, Procedural Videos, Booking) -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. TRANSLATIONS (TR, EN, AR with full RTL support)
+    const i18n = {
+      tr: {
+        topBanner: "🎥 TÜM REZERVASYONLARDA OYUN İÇİ GECE GÖRÜŞ VİDEOSU ÜCRETSİZ HEDİYE! • KAPIDA ÖDEME",
+        brandSub: "KAYAŞEHİR ESCAPE",
+        navRooms: "Odalar & Karşılaştırma",
+        navCameras: "Gece Görüş Kamerası",
+        navRules: "Oyun Kuralları",
+        navExpect: "Bilmeniz Gerekenler",
+        navBook: "Rezervasyon",
+        navGroups: "Büyük Gruplar",
+        whatsappLabel: "WHATSAPP NUMARANIZ *",
+        whatsappReminderBox: "<strong>WhatsApp Hatırlatması:</strong> Lütfen aktif kullandığınız WhatsApp numaranızı doğru girdiğinizden emin olun! Oyun öncesi seans hatırlatmanız, konum pinimiz ve <strong>ücretsiz oyun içi gece görüş videonuz</strong> bu WhatsApp numarasına gönderilecektir.",
+        groupEyebrow: "7+ KİŞİLİK BÜYÜK GRUPLAR, OKULLAR & ŞİRKET ORGANİZASYONLARI",
+        groupTitle: "6 KİŞİDEN FAZLA MISINIZ? ÖZEL TURNUVA & ETKİNLİK PLANLAYALIM!",
+        groupDesc: "Standart seanslarımız oda başına en fazla 6 kişiliktir. Ancak <strong>7 kişi ve üzeri arkadaş grupları, doğum günü kutlamaları, okul gezileri ve kurumsal takım etkinlikleri</strong> için <strong>Lab 15</strong> ve <strong>The Volt</strong> odalarını eş zamanlı veya ardışık özel seanslarla size kapatabiliyoruz.",
+        groupPerk1: "🏆 İki Oda Eş Zamanlı Rekabet",
+        groupPerk2: "🎂 Doğum Günü & Özel Sürpriz Kurgu",
+        groupPerk3: "🏢 Kurumsal & Okul Toplu Rezervasyonu",
+        groupWhatsappBtn: "WHATSAPP İLE ORGANİZASYON YAZ",
+        groupCallBtn: "HEMEN ARA: +90 (5XX) XXX XX XX",
+        myQrBtn: "QR Biletim",
+        navCta: "REZERVASYON",
+        heroBadge: "KAYAŞEHİR, İSTANBUL • 60 DAKİKA GERİLİM & BULMACA",
+        heroTitle: "KAPI KİLİTLENDİ.<br><span class='text-blood'>60 DAKİKAN VAR.</span>",
+        heroDesc: "İki farklı konsept, gerçek zamanlı bulmacalar ve unutulmaz adrenalin. Şimdiden yerini ayırt, <strong>ön ödeme yapmadan</strong> QR kodunu al, kapıda öde! Üstelik oyun içi gece görüş videon tamamen ücretsiz.",
+        badgePrice: "Kapıda Ödeme",
+        badgeVideoTitle: "ÜCRETSİZ VİDEO",
+        badgeVideoSub: "Bilete Dahil Hatıra",
+        badgeQrTitle: "ANINDA QR",
+        badgeQrSub: "Hızlı Giriş Bileti",
+        badgeCancelTitle: "ESNEK İPTAL",
+        badgeCancelSub: "48 Saat Öncesine Kadar",
+        heroBtnBook: "HEMEN SEANS SEÇ",
+        heroBtnCompare: "Odaları Karşılaştır",
+        simStatus: "● SİSTEM AKTİF • CANLI İZLEME",
+        seeLocation: "Konum & Saatler →",
+        roomsEyebrow: "01 / ODALARIMIZ",
+        roomsTitle: "İKİ ODA. İKİ FARKLI KADER.",
+        roomsSubtitle: "Yaş sınırını, oyuncu sayısını ve zorluk seviyesini karşılaştır; ekibine en uygun odayı seç.",
+        labThemeTag: "KORKU TEMALI",
+        labShort: "Terk edilmiş deney laboratuvarı. Yüksek gerilim, dengeli bulmacalar.",
+        labDesc: "Korku atmosferini iliklerine kadar hissetmek isteyen ancak bulmacalarda aşırı tıkanmak istemeyen ekipler için ideal. The Volt'a göre daha kolaydır, ancak karanlık koridorlar ve ani sürprizler nabzını yükseltecek.",
+        specDifficulty: "Zorluk Seviyesi",
+        labDiff: "★★★☆☆ (Orta / Daha Kolay)",
+        specAge: "Minimum Yaş",
+        labAge: "16 Yaş ve Üzeri",
+        specPlayers: "Grup Kapasitesi",
+        labPlayers: "2 – 6 Oyuncu",
+        specDuration: "Oyun Süresi",
+        durationVal: "1 Saat (60 Dk)",
+        selectLabBtn: "LAB 15 İÇİN SEANS SEÇ",
+        voltThemeTag: "YÜKSEK ZORLUK • GİZEM",
+        voltShort: "Yüksek gerilimli bulmaca & kaçış deneyimi. Zekanı sonuna kadar zorla.",
+        voltDesc: "Lab 15'e kıyasla çok daha zorlu bulmacalar ve takım koordinasyonu gerektirir. 13 yaş ve üzeri ekipler (en az 3 kişi) için uygundur. Kaçış ustaları için tasarlandı!",
+        voltDiff: "★★★★★ (Zor / Usta Seviye)",
+        voltAge: "13 Yaş ve Üzeri",
+        voltPlayers: "3 – 6 Oyuncu",
+        selectVoltBtn: "THE VOLT İÇİN SEANS SEÇ",
+        compTableTitle: "HIZLI KARŞILAŞTIRMA TABLOSU",
+        compTableNote: "Tüm odalarda video ücretsizdir",
+        colFeature: "Özellik",
+        rowTheme: "Tema",
+        labThemeShort: "Korku Temalı",
+        voltThemeShort: "Gizem / Yüksek Gerilim",
+        rowDiff: "Zorluk",
+        labDiffShort: "Daha Kolay (Orta)",
+        voltDiffShort: "Daha Zor",
+        rowAge: "Minimum Yaş",
+        rowGroup: "Kişi Sayısı",
+        rowPrice: "Toplam Ücret",
+        camEyebrow: "02 / İÇERİDEN GERÇEK GÖRÜNTÜLER",
+        camTitle: "GERÇEK MİSAFİRLER, GERÇEK KAMERA",
+        camSubtitle: "Oyun sırasında içerideki gece görüş ve kızılötesi kameralarımız en komik ve en korku dolu anlarınızı kaydeder. Üstelik bu video bilete dahildir, ekstra ücret ödemezsiniz!",
+        camEffectBtn: "● GECE GÖRÜŞ EFEKTİ",
+        camSoundOff: "SESİ AÇ (GERİLİM)",
+        camSoundOn: "🔊 SES AÇIK (KAPAT)",
+        clip1Title: "GECE GÖRÜŞ KAMERASI — KARANLIKTAN ÇIKAN GÖLGE",
+        clip1Desc: "4 kişilik ekip son şifreyi çözerken arkalarındaki kapı açılıyor...",
+        replayAlertBtn: "⚡ ANLIK TEPKİ TEKRARI",
+        camChannelsTitle: "KAYITLI KAMERA KANALLARI (İZLE)",
+        clip1Short: "Lab 15 — Gece Görüş Tepkisi",
+        clip1Meta: "Kızılötesi Kayıt • 00:45",
+        clip2Short: "Kırmızı Oda — Panik Anı",
+        clip2Meta: "Kırmızı Filtre Kayıt • 00:38",
+        clip3Short: "The Volt — Son 10 Saniye Kaçışı",
+        clip3Meta: "Lazer & Sayaç Odası • 00:52",
+        videoGiftTitle: "Oyun Videonuz Ücretsiz Hediye!",
+        videoGiftDesc: "Oyun bitiminde ekibinizin en heyecanlı ve komik kamera görüntüleri ek ücret alınmadan sizinle paylaşılır. Sosyal medyada paylaşmaya hazır!",
+        rulesEyebrow: "03 / OYUN KURALLARI & GÜVENLİK",
+        rulesTitle: "İÇERİ GİRMEDEN ÖNCE KURALLAR",
+        rulesSubtitle: "Sürpriz yaşamamanız ve herkesin güvenliği için tüm seanslarda geçerli 6 temel kuralımız:",
+        rule1Title: "10–15 Dakika Erken Gelin",
+        rule1Desc: "Tüm ekipler, oyun brifingi ve QR bilet kontrolü için rezervasyon saatinden en az 10 dakika önce alanda olmalıdır.",
+        rule2Title: "Geç Kalma & Ek Süre",
+        rule2Desc: "Seans saatinden sonra gelen oyuncular oyuna alınamayabilir ve geç kalan ekiplere sonraki seansları aksatmamak adına ek süre verilmez.",
+        rule3Title: "Canlı Aktörlere Dokunmak Yasaktır",
+        rule3Desc: "İçerideki canlı aktörlere/mankenlere temas etmek kesinlikle yasaktır. Aktörler de size fiziksel zarar vermez; güvenli bir gerilim sunulur.",
+        rule4Title: "60 Dakika & Acil Çıkış Hakkı",
+        rule4Desc: "Oyun 60 dakika sürer. İsterseniz ipucu talep edebilirsiniz. Devam edemeyeceğinizi hissederseniz içerideki 'Çıkmak İstiyorum' işaretini vererek dilediğiniz an çıkabilirsiniz.",
+        rule5Title: "Telefon & Kişisel Çekim Yasaktır",
+        rule5Desc: "Bulmacaların gizliliği için içeride cep telefonu veya kamera kullanmak yasaktır. Merak etmeyin, profesyonel kameralarımız sizin yerinize ücretsiz çekim yapar!",
+        rule6Title: "Fiziksel Güç Değil, Zeka & Eşya Koruma",
+        rule6Desc: "Hiçbir bulmaca kaba kuvvet gerektirmez. Oyun alanındaki hiçbir eşyaya zarar vermemeniz ve ipuçlarını dışarı çıkarmamanız gerekir.",
+        rulesAgeHelp: "Yaşına uygun odadan emin değil misin? Lab 15 (16+) veya The Volt (13+) seçimi yapmadan önce bize tek tıkla yazabilirsin.",
+        askWhatsappBtn: "💬 WhatsApp'tan Sor",
+        expectEyebrow: "04 / ŞEFFAF BİLGİLENDİRME & AVANTAJLAR",
+        expectTitle: "\"BİLMİYORDUK\" DEMEYİN DİYE HER ŞEY AÇIK",
+        expectSubtitle: "Müşterilerimizin kapıya geldiğinde hiçbir sürprizle karşılaşmaması için ödeme, kostüm, iptal ve giriş detaylarını tek yerde topladık.",
+        exp1Title: "Online Ön Ödeme Yok",
+        exp1Desc: "Web sitemizden saniyeler içinde ücretsiz rezervasyon yaparsınız. Ödemeyi mekana geldiğinizde kapıda gerçekleştirirsiniz.",
+        exp2Title: "Ücretsiz Oyun Videosu",
+        exp2Desc: "Diğer mekanların aksine oyun içi kamera kayıtlarınız için ekstra ücret istemiyoruz. Bilet fiyatına tamamen dahildir!",
+        exp3Title: "Ücretsiz Kostüm Seçeneği",
+        exp3Desc: "Rezervasyon sırasında 'Kostümlü' veya 'Kostümsüz' seçim yapabilirsiniz. Kostümleri biz veriyoruz, ek ücret yoktur.",
+        exp4Title: "Kolay İptal & Değişiklik",
+        exp4Desc: "Planınız mı değişti? Seansa 48 saat kalaya kadar iptal edebilir, 24 saat kalaya kadar saatinizi online değiştirebilirsiniz.",
+        faqTitle: "SIKÇA SORULAN SORULAR (SSS)",
+        bookEyebrow: "05 / ONLINE REZERVASYON",
+        bookTitle: "SEANSINI SEÇ, QR KODUNU AL",
+        bookSubtitle: "İstanbul saatine göre müsait seansları seçin. Çift rezervasyon korumalı anlık onay sistemi.",
+        manageExistingBtn: "Mevcut Rezervasyonumu Yönet / QR Bul",
+        step1Label: "1. ODA SEÇİMİ",
+        tabLabMeta: "Korku • 2–6 Kişi • Daha Kolay",
+        tabVoltMeta: "Zorlu • 3–6 Kişi • Usta Seviye",
+        step2DateLabel: "2. TARİH SEÇİN",
+        dateHint: "İpucu: Yarın veya ertesi günü seçerek tüm boş seansları görebilirsiniz.",
+        step2PlayersLabel: "3. OYUNCU SAYISI",
+        step2SlotLabel: "4. MÜSAİT SEANS SAATİ (İSTANBUL SAATİ)",
+        fullDayTitle: "Bu tarih için tüm seanslar doludur!",
+        fullDayDesc: "Lütfen yukarıdan başka bir tarih veya diğer odayı seçin.",
+        costumeLabel: "5. KOSTÜM TERCİHİ (İSTEĞE BAĞLI • ÜCRETSİZ)",
+        costumeYesTitle: "KOSTÜMLÜ",
+        costumeYesDesc: "Kostümü biz veriyoruz, ek ücret yok. Hikayenin içine gir.",
+        costumeNoTitle: "KOSTÜMSÜZ",
+        costumeNoDesc: "Kendi günlük kıyafetinle gir.",
+        nameLabel: "AD SOYAD (EKİP SORUMLUSU) *",
+        emailLabel: "E-POSTA ADRESİ (QR KOD GÖNDERİMİ) *",
+        confirmBookingBtn: "REZERVASYONU ONAYLA & QR KODU OLUŞTUR",
+        summaryTitle: "REZERVASYON ÖZETİ",
+        payAtDoorBadge: "KAPIDA ÖDEME",
+        sumRoom: "Seçilen Oda:",
+        sumDate: "Tarih:",
+        sumTime: "Seans Saati (İstanbul):",
+        sumPlayers: "Oyuncu Sayısı:",
+        sumCostume: "Kostüm:",
+        sumVideo: "Oyun İçi Gece Görüş Videosu:",
+        freeIncluded: "DAHİL (₺0)",
+        sumTotalLabel: "Kapıda Ödenecek Toplam:",
+        sumPriceNote: "Şimdi online ödeme alınmaz. Ödemeyi oyun öncesi Kayaşehir şubemizde yaparsınız.",
+        qrBoxTitle: "QR Kodunuz Nasıl Teslim Edilir?",
+        qrBoxDesc: "Onayladığınız anda QR Giriş Biletiniz ekranda açılır, cihazınıza tek tıkla kaydedilir ve e-posta adresinize gönderilir. Ayrıca üst menüdeki 'QR Biletim' butonundan her zaman erişebilirsiniz.",
+        footerBio: "Kayaşehir, İstanbul'un yeni nesil korku ve kaçış oyunu deneyimi. Lab 15 ve The Volt odalarıyla ekibini test et!",
+        socialLabel: "SOSYAL MEDYA (YAKINDA BAĞLANACAK)",
+        venueHeading: "KONUM & İLETİŞİM",
+        directionsBtn: "YOL TARİFİ",
+        reviewsBtn: "GOOGLE YORUMLARI",
+        hoursHeading: "ÇALIŞMA SAATLERİ",
+        daysLabel: "Çalışma Günleri:",
+        daysVal: "Her Gün Açık",
+        hoursLabel: "Saatler:",
+        lastGameLabel: "Son Seans Başlangıcı:",
+        adminHeading: "PERSONEL & DEMO PANELİ",
+        adminDesc: "Müşteri sunumu veya personel slot kapatma / QR kontrol işlemleri için yönetim panelini açın.",
+        openAdminBtn: "Yönetici & Ayarlar Paneli",
+        qrModalTitle: "QR GİRİŞ BİLETİNİZ HAZIR!",
+        qrModalSub: "Bu QR kodu mekana girişte görevliye gösterin. E-posta adresinize de gönderildi ve cihazınıza kaydedildi.",
+        downloadQrBtn: "QR Kodu İndir",
+        allTicketsBtn: "Tüm Biletlerim",
+        myPassesTitle: "QR BİLETLERİM & REZERVASYON YÖNETİMİ",
+        myPassesDesc: "Kayıtlı QR biletinizi görüntüleyebilir, 48 saat öncesine kadar iptal edebilir veya saatinizi değiştirebilirsiniz.",
+        searchBtn: "Bul",
+        reschedTitle: "SEANS SAATİNİ DEĞİŞTİR",
+        reschedNote: "Yeni seans onaylanana kadar mevcut rezervasyonunuz korunur.",
+        newDateLabel: "Yeni Tarih",
+        newTimeLabel: "Yeni Müsait Saat",
+        confirmReschedBtn: "YENİ SEANSI ONAYLA",
+      },
+      en: {
+        topBanner: "🎥 FREE IN-GAME NIGHT-VISION VIDEO INCLUDED WITH EVERY BOOKING! • PAY AT VENUE",
+        brandSub: "KAYAŞEHİR ESCAPE",
+        navRooms: "Rooms & Compare",
+        navCameras: "Night-Vision Cam",
+        navRules: "Game Rules",
+        navExpect: "Good to Know",
+        navBook: "Book Now",
+        navGroups: "Big Groups",
+        whatsappLabel: "YOUR WHATSAPP NUMBER *",
+        whatsappReminderBox: "<strong>WhatsApp Reminder:</strong> Please double-check that your active WhatsApp number is correct! Your session reminder, venue location pin, and <strong>free in-game night-vision video</strong> will be sent directly to this WhatsApp number.",
+        groupEyebrow: "LARGE GROUPS (7+ PLAYERS), SCHOOLS & CORPORATE EVENTS",
+        groupTitle: "MORE THAN 6 PLAYERS? LET'S PLAN A CUSTOM EVENT!",
+        groupDesc: "Standard sessions accommodate up to 6 players per room. For <strong>groups of 7+, birthday parties, school trips, and corporate team-building</strong>, we can reserve both <strong>Lab 15</strong> and <strong>The Volt</strong> simultaneously or back-to-back.",
+        groupPerk1: "🏆 Simultaneous 2-Room Tournament",
+        groupPerk2: "🎂 Birthday & Custom Surprise Setup",
+        groupPerk3: "🏢 Corporate & School Bulk Booking",
+        groupWhatsappBtn: "MESSAGE ON WHATSAPP FOR GROUPS",
+        groupCallBtn: "CALL NOW: +90 (5XX) XXX XX XX",
+        myQrBtn: "My QR Pass",
+        navCta: "BOOK NOW",
+        heroBadge: "KAYAŞEHİR, ISTANBUL • 60 MINUTES OF THRILL & PUZZLES",
+        heroTitle: "THE DOOR IS LOCKED.<br><span class='text-blood'>YOU HAVE 60 MINS.</span>",
+        heroDesc: "Two distinct rooms, live puzzles, and pure adrenaline. Reserve online with <strong>zero upfront payment</strong>, get your instant QR check-in pass, and pay when you arrive—plus get your gameplay video completely free.",
+        badgePrice: "Pay on Arrival",
+        badgeVideoTitle: "FREE VIDEO",
+        badgeVideoSub: "Included in Ticket",
+        badgeQrTitle: "INSTANT QR",
+        badgeQrSub: "Fast Venue Check-In",
+        badgeCancelTitle: "FREE CANCEL",
+        badgeCancelSub: "Up to 48h Before",
+        heroBtnBook: "CHOOSE A SESSION",
+        heroBtnCompare: "Compare Rooms",
+        simStatus: "● SYSTEM ACTIVE • LIVE SURVEILLANCE",
+        seeLocation: "Location & Hours →",
+        roomsEyebrow: "01 / OUR ESCAPE ROOMS",
+        roomsTitle: "TWO ROOMS. TWO FATES.",
+        roomsSubtitle: "Compare minimum age, group limits, and difficulty before choosing the right challenge for your squad.",
+        labThemeTag: "HORROR-THEMED",
+        labShort: "Abandoned research facility. High suspense with balanced puzzles.",
+        labDesc: "Ideal for teams wanting genuine horror atmosphere without getting stuck on overly complex riddles. Easier than The Volt, yet packed with dark corridors and live surprises.",
+        specDifficulty: "Difficulty",
+        labDiff: "★★★☆☆ (Medium / Easier)",
+        specAge: "Minimum Age",
+        labAge: "16+ Years Old",
+        specPlayers: "Group Size",
+        labPlayers: "2 – 6 Players",
+        specDuration: "Duration",
+        durationVal: "1 Hour (60 Mins)",
+        selectLabBtn: "BOOK LAB 15 SESSION",
+        voltThemeTag: "HIGH DIFFICULTY • MYSTERY",
+        voltShort: "High-voltage puzzle & escape challenge. Push your teamwork to the limit.",
+        voltDesc: "Significantly more difficult than Lab 15, built for sharp problem-solvers. Suitable for players aged 13+ in groups of 3 to 6.",
+        voltDiff: "★★★★★ (Hard / Master Level)",
+        voltAge: "13+ Years Old",
+        voltPlayers: "3 – 6 Players",
+        selectVoltBtn: "BOOK THE VOLT SESSION",
+        compTableTitle: "SIDE-BY-SIDE COMPARISON",
+        compTableNote: "Gameplay video is free for both rooms",
+        colFeature: "Feature",
+        rowTheme: "Theme",
+        labThemeShort: "Horror-Themed",
+        voltThemeShort: "High-Tension Mystery",
+        rowDiff: "Difficulty",
+        labDiffShort: "Easier than The Volt",
+        voltDiffShort: "More Difficult",
+        rowAge: "Minimum Age",
+        rowGroup: "Group Size",
+        rowPrice: "Total Price",
+        camEyebrow: "02 / REAL FOOTAGE FROM INSIDE",
+        camTitle: "REAL GUESTS, REAL CAMERAS",
+        camSubtitle: "Our infrared night-vision cameras capture your team's funniest and most intense reactions inside. Best of all, your video is included free with your ticket!",
+        camEffectBtn: "● NIGHT-VISION FILTER",
+        camSoundOff: "UNMUTE THRILL AUDIO",
+        camSoundOn: "🔊 AUDIO ON (MUTE)",
+        clip1Title: "NIGHT-VISION CAM — SHADOW FROM THE DARK",
+        clip1Desc: "A 4-player squad solves the final lock right as the door behind them creaks open...",
+        replayAlertBtn: "⚡ TRIGGER REACTION PULSE",
+        camChannelsTitle: "RECORDED CAMERA FEEDS (WATCH)",
+        clip1Short: "Lab 15 — Night-Vision Reaction",
+        clip1Meta: "Infrared Feed • 00:45",
+        clip2Short: "Red Room — Panic Moment",
+        clip2Meta: "Red Filter Feed • 00:38",
+        clip3Short: "The Volt — Final 10-Second Escape",
+        clip3Meta: "Laser & Vault Room • 00:52",
+        videoGiftTitle: "Your Gameplay Video is Free!",
+        videoGiftDesc: "After your game, your team's highlight camera footage is shared with you at zero extra charge—ready to share with friends.",
+        rulesEyebrow: "03 / GAME RULES & SAFETY",
+        rulesTitle: "RULES BEFORE YOU ENTER",
+        rulesSubtitle: "To ensure a safe, fair, and unforgettable experience, please review our 6 core rules:",
+        rule1Title: "Arrive 10–15 Minutes Early",
+        rule1Desc: "All teams must arrive at least 10 minutes before their scheduled start time for briefing and QR check-in.",
+        rule2Title: "Late Arrivals & Time Limit",
+        rule2Desc: "Teams arriving late may not be admitted, and no extra game time can be added so subsequent sessions stay on schedule.",
+        rule3Title: "No Touching Live Actors",
+        rule3Desc: "Touching live actors or props aggressively is strictly prohibited. Actors will never harm you—safety comes first.",
+        rule4Title: "60 Minutes & Safe Exit Signal",
+        rule4Desc: "Games last 60 minutes. You may request hints anytime, or use the 'I Want to Exit' signal inside to leave immediately if needed.",
+        rule5Title: "No Phones or Personal Recording",
+        rule5Desc: "Mobile phones and personal cameras are forbidden inside to protect puzzle secrets. Our venue cameras record your highlights for free!",
+        rule6Title: "Brainpower Only — No Force",
+        rule6Desc: "No physical strength is ever required. Never damage room items or take clues outside the game area.",
+        rulesAgeHelp: "Not sure which room fits your group's age? Message us on WhatsApp before booking Lab 15 (16+) or The Volt (13+).",
+        askWhatsappBtn: "💬 Ask on WhatsApp",
+        expectEyebrow: "04 / FULL TRANSPARENCY & PERKS",
+        expectTitle: "NO SURPRISES WHEN YOU ARRIVE",
+        expectSubtitle: "We list every detail upfront—payment, free video, optional costumes, and flexible rescheduling—so you know exactly what to expect.",
+        exp1Title: "Zero Upfront Payment",
+        exp1Desc: "Book online in seconds with no credit card needed. You pay in full when you arrive at our Kayaşehir venue.",
+        exp2Title: "Free Gameplay Video",
+        exp2Desc: "Unlike venues that charge extra for videos, your night-vision highlight video is 100% included in your ticket.",
+        exp3Title: "Free Costume Option",
+        exp3Desc: "Choose 'With Costume' or 'Own Clothes' during booking. Costumes are provided by us at no extra fee.",
+        exp4Title: "Flexible Cancel & Reschedule",
+        exp4Desc: "Cancel free up to 48 hours before your session, or reschedule online up to 24 hours prior.",
+        faqTitle: "FREQUENTLY ASKED QUESTIONS (FAQ)",
+        bookEyebrow: "05 / ONLINE BOOKING",
+        bookTitle: "PICK YOUR SLOT, GET YOUR QR PASS",
+        bookSubtitle: "Select an available Istanbul time slot below. Protected against double bookings.",
+        manageExistingBtn: "Manage Booking / Find My QR",
+        step1Label: "1. SELECT ROOM",
+        tabLabMeta: "Horror • 2–6 Players • Easier",
+        tabVoltMeta: "Hard • 3–6 Players • Master Level",
+        step2DateLabel: "2. SELECT DATE",
+        dateHint: "Tip: Select tomorrow or upcoming days to view all open slots.",
+        step2PlayersLabel: "3. NUMBER OF PLAYERS",
+        step2SlotLabel: "4. AVAILABLE START TIMES (ISTANBUL TIME)",
+        fullDayTitle: "Fully booked for this date!",
+        fullDayDesc: "Please select another date or switch rooms above.",
+        costumeLabel: "5. COSTUME PREFERENCE (OPTIONAL • FREE)",
+        costumeYesTitle: "WITH COSTUME",
+        costumeYesDesc: "We provide costumes for free. Step deeper into the story.",
+        costumeNoTitle: "NO COSTUME",
+        costumeNoDesc: "Play in your own comfortable clothes.",
+        nameLabel: "FULL NAME (GROUP LEADER) *",
+        emailLabel: "EMAIL ADDRESS (FOR QR PASS) *",
+        confirmBookingBtn: "CONFIRM BOOKING & GENERATE QR PASS",
+        summaryTitle: "BOOKING SUMMARY",
+        payAtDoorBadge: "PAY ON ARRIVAL",
+        sumRoom: "Selected Room:",
+        sumDate: "Date:",
+        sumTime: "Start Time (Istanbul):",
+        sumPlayers: "Players:",
+        sumCostume: "Costume:",
+        sumVideo: "In-Game Night-Vision Video:",
+        freeIncluded: "INCLUDED (₺0)",
+        sumTotalLabel: "Total Due on Arrival:",
+        sumPriceNote: "No online charge now. Pay when you arrive at our Kayaşehir venue.",
+        qrBoxTitle: "How You Receive Your QR Pass",
+        qrBoxDesc: "Upon confirmation, your scannable QR pass appears immediately on screen, saves to your device, and is sent to your email. Access it anytime via 'My QR Pass' in the top bar.",
+        footerBio: "Next-generation horror & puzzle escape rooms in Kayaşehir, Istanbul. Test your squad in Lab 15 and The Volt!",
+        socialLabel: "SOCIAL MEDIA (CONNECTING SOON)",
+        venueHeading: "LOCATION & CONTACT",
+        directionsBtn: "GET DIRECTIONS",
+        reviewsBtn: "GOOGLE REVIEWS",
+        hoursHeading: "OPENING HOURS",
+        daysLabel: "Operating Days:",
+        daysVal: "Open Daily",
+        hoursLabel: "Hours:",
+        lastGameLabel: "Last Session Start:",
+        adminHeading: "STAFF & CLIENT DEMO PANEL",
+        adminDesc: "Open settings to test client pricing/reschedule options or block slots for phone bookings.",
+        openAdminBtn: "Staff & Demo Settings",
+        qrModalTitle: "YOUR QR CHECK-IN PASS IS READY!",
+        qrModalSub: "Show this QR code to staff upon arrival. It has also been emailed and saved to your device.",
+        downloadQrBtn: "Download QR",
+        allTicketsBtn: "All My Passes",
+        myPassesTitle: "MY QR PASSES & BOOKING MANAGEMENT",
+        myPassesDesc: "View your saved QR pass, cancel at least 48 hours before start, or reschedule to another available slot.",
+        searchBtn: "Find",
+        reschedTitle: "RESCHEDULE SESSION",
+        reschedNote: "Your original booking remains held until your new slot is confirmed.",
+        newDateLabel: "New Date",
+        newTimeLabel: "New Available Time",
+        confirmReschedBtn: "CONFIRM NEW SLOT",
+      },
+      ar: {
+        topBanner: "🎥 فيديو الرؤية الليلية داخل اللعبة مجاناً مع كل حجز! • الدفع عند الوصول",
+        brandSub: "كايا شهير إسكيب",
+        navRooms: "الغرف والمقارنة",
+        navCameras: "كاميرا الرؤية الليلية",
+        navRules: "قوانين اللعبة",
+        navExpect: "معلومات مهمة",
+        navBook: "احجز الآن",
+        navGroups: "المجموعات الكبيرة",
+        whatsappLabel: "رقم الواتساب الخاص بك *",
+        whatsappReminderBox: "<strong>تنبيه الواتساب:</strong> يرجى التأكد من إدخال رقم الواتساب الفعّال بشكل صحيح! سنرسل تذكير الجلسة، موقع المكان، و<strong>فيديو الرؤية الليلية المجاني</strong> مباشرة إلى هذا الرقم.",
+        groupEyebrow: "المجموعات الكبيرة (7+ لاعبين)، المدارس والفعاليات",
+        groupTitle: "هل أنتم أكثر من 6 أشخاص؟ لننظم لكم فعالية خاصة!",
+        groupDesc: "تتسع الجلسة الواحدة حتى 6 لاعبين لكل غرفة. ولكن للفرق من <strong>7 أشخاص فأكثر، أعياد الميلاد، الرحلات المدرسية، وفعاليات الشركات</strong>، يمكننا حجز غرفتي <strong>Lab 15</strong> و<strong>The Volt</strong> معاً أو بشكل متتابع.",
+        groupPerk1: "🏆 تحدي متزامن بين الغرفتين",
+        groupPerk2: "🎂 تنظيم أعياد الميلاد والمفاجآت",
+        groupPerk3: "🏢 حجوزات الشركات والمدارس",
+        groupWhatsappBtn: "تواصل عبر واتساب للمجموعات",
+        groupCallBtn: "اتصل الآن: +90 (5XX) XXX XX XX",
+        myQrBtn: "تذكرتي QR",
+        navCta: "احجز الآن",
+        heroBadge: "كايا شهير، إسطنبول • 60 دقيقة من الرعب والألغاز",
+        heroTitle: "أُغلق الباب.<br><span class='text-blood'>لديك 60 دقيقة فقط.</span>",
+        heroDesc: "غرفتان بتجربتين مختلفتين، ألغاز حية وأدرينالين بلا حدود. احجز مكانك الآن <strong>بدون دفع مسبق</strong>، واحصل على رمز QR للدخول الفوري وادفع عند الوصول — مع فيديو مجاني لتجربتك!",
+        badgePrice: "الدفع عند الوصول",
+        badgeVideoTitle: "فيديو مجاني",
+        badgeVideoSub: "مشمول في التذكرة",
+        badgeQrTitle: "رمز QR فوري",
+        badgeQrSub: "دخول سريع للمكان",
+        badgeCancelTitle: "إلغاء مرن",
+        badgeCancelSub: "حتى 48 ساعة قبل الموعد",
+        heroBtnBook: "اختر جلستك الآن",
+        heroBtnCompare: "قارن بين الغرف",
+        simStatus: "● النظام نشط • مراقبة مباشرة",
+        seeLocation: "الموقع وساعات العمل ←",
+        roomsEyebrow: "01 / غرف الهروب",
+        roomsTitle: "غرفتان. مصيران مختلفان.",
+        roomsSubtitle: "قارن الحد الأدنى للعمر، عدد اللاعبين، ومستوى الصعوبة لاختيار الغرفة الأنسب لفريقك.",
+        labThemeTag: "طابع رعب",
+        labShort: "مختبر تجارب مهجور. تشويق عالٍ وألغاز متوازنة.",
+        labDesc: "مثالية للفرق التي تبحث عن أجواء رعب حقيقية دون التعقيد المفرط في الألغاز. أسهل من غرفة The Volt ولكنها مليئة بالممرات المظلمة والمفاجآت.",
+        specDifficulty: "مستوى الصعوبة",
+        labDiff: "★★★☆☆ (متوسط / أسهل)",
+        specAge: "الحد الأدنى للعمر",
+        labAge: "16 سنة فما فوق",
+        specPlayers: "حجم الفريق",
+        labPlayers: "2 – 6 لاعبين",
+        specDuration: "مدة اللعبة",
+        durationVal: "ساعة واحدة (60 دقيقة)",
+        selectLabBtn: "احجز جلسة LAB 15",
+        voltThemeTag: "صعوبة عالية • غموض",
+        voltShort: "تحدي ألغاز وهروب عالي الجهد. اختبر ذكاء فريقك لأقصى حد.",
+        voltDesc: "أكثر صعوبة من Lab 15 وتتطلب تركيزاً وتعاوناً عالياً. مناسبة للأعمار من 13 سنة فما فوق (من 3 إلى 6 لاعبين).",
+        voltDiff: "★★★★★ (صعب / مستوى محترف)",
+        voltAge: "13 سنة فما فوق",
+        voltPlayers: "3 – 6 لاعبين",
+        selectVoltBtn: "احجز جلسة THE VOLT",
+        compTableTitle: "جدول المقارنة السريع",
+        compTableNote: "فيديو اللعب مجاني في كلتا الغرفتين",
+        colFeature: "الميزة",
+        rowTheme: "الطابع",
+        labThemeShort: "رعب وتشويق",
+        voltThemeShort: "غموض وصعوبة عالية",
+        rowDiff: "الصعوبة",
+        labDiffShort: "أسهل من The Volt",
+        voltDiffShort: "أكثر صعوبة",
+        rowAge: "الحد الأدنى للعمر",
+        rowGroup: "عدد اللاعبين",
+        rowPrice: "السعر الإجمالي",
+        camEyebrow: "02 / لقطات حقيقية من الداخل",
+        camTitle: "ضيوف حقيقيون، كاميرات حقيقية",
+        camSubtitle: "تسجل كاميرات الرؤية الليلية والأشعة تحت الحمراء أطرف وأكثر اللحظات رعباً لفريقك. والأفضل من ذلك: الفيديو مجاني تماماً ومشمول في التذكرة!",
+        camEffectBtn: "● فلتر الرؤية الليلية",
+        camSoundOff: "تشغيل الصوت (تشويق)",
+        camSoundOn: "🔊 الصوت يعمل (كتم)",
+        clip1Title: "كاميرا الرؤية الليلية — ظل يخرج من الظلام",
+        clip1Desc: "فريق من 4 لاعبين يحل القفل الأخير بينما يُفتح الباب خلفهم فجأة...",
+        replayAlertBtn: "⚡ إعادة لحظة المفاجأة",
+        camChannelsTitle: "قنوات الكاميرا المسجلة (شاهد)",
+        clip1Short: "Lab 15 — ردة فعل الرؤية الليلية",
+        clip1Meta: "تسجيل أشعة تحت الحمراء • 00:45",
+        clip2Short: "الغرفة الحمراء — لحظة الذعر",
+        clip2Meta: "فلتر أحمر • 00:38",
+        clip3Short: "The Volt — هروب آخر 10 ثوانٍ",
+        clip3Meta: "غرفة الليزر والعد التنازلي • 00:52",
+        videoGiftTitle: "فيديو لعبتك هدية مجانية!",
+        videoGiftDesc: "بعد انتهاء اللعبة، نشارك معك أجمل لقطات فريقك من الكاميرات دون أي رسوم إضافية.",
+        rulesEyebrow: "03 / قوانين اللعبة والسلامة",
+        rulesTitle: "القوانين قبل الدخول",
+        rulesSubtitle: "لضمان سلامة الجميع وتجربة ممتعة دون مفاجآت غير متوقعة، يرجى الالتزام بالقوانين الستة:",
+        rule1Title: "الحضور مبكراً بـ 10–15 دقيقة",
+        rule1Desc: "يجب تواجد جميع أعضاء الفريق قبل موعد الحجز بـ 10 دقائق على الأقل لشرح التعليمات ومسح رمز QR.",
+        rule2Title: "التأخير ومدة الجلسة",
+        rule2Desc: "قد لا يُسمح للفرق المتأخرة بالدخول، ولا يُمنح وقت إضافي للمتأخرين حفاظاً على مواعيد الجلسات التالية.",
+        rule3Title: "يُمنع لمس الممثلين داخل الغرفة",
+        rule3Desc: "يُمنع منعاً باتاً لمس الممثلين أو الديكورات بعنف. الممثلون لن يؤذوك جسدياً؛ التجربة آمنة تماماً.",
+        rule4Title: "60 دقيقة وإشارة الخروج الفوري",
+        rule4Desc: "مدة اللعبة 60 دقيقة. يمكنك طلب تلميحات، وإذا شعرت بعدم القدرة على الاستمرار يمكنك إعطاء إشارة 'أريد الخروج' في أي لحظة.",
+        rule5Title: "يُمنع استخدام الهواتف والتصوير الشخصي",
+        rule5Desc: "يُمنع إدخال الهواتف أو الكاميرات حفاظاً على سرية الألغاز. كاميراتنا تصور تجربتك مجاناً!",
+        rule6Title: "الذكاء فقط — بدون قوة بدنية",
+        rule6Desc: "لا يتطلب أي لغز استخدام القوة البدنية. يُرجى الحفاظ على ممتلكات الغرفة وعدم إخراج أي أدلة.",
+        rulesAgeHelp: "غير متأكد أي غرفة تناسب عمر فريقك؟ راسلنا عبر واتساب قبل حجز Lab 15 (16+) أو The Volt (13+).",
+        askWhatsappBtn: "💬 اسأل عبر واتساب",
+        expectEyebrow: "04 / شفافية كاملة ومزايا",
+        expectTitle: "كل التفاصيل واضحة مسبقاً",
+        expectSubtitle: "نوضح لك كل ما يتعلق بالدفع، الفيديو المجاني، الأزياء الاختيارية، وسياسة الإلغاء حتى لا تتفاجأ بأي شيء عند الوصول.",
+        exp1Title: "لا يوجد دفع مسبق أونلاين",
+        exp1Desc: "احجز عبر الموقع خلال ثوانٍ بدون بطاقة بنكية. يتم الدفع بالكامل عند وصولك إلى فرعنا في كايا شهير.",
+        exp2Title: "فيديو اللعبة مجاني",
+        exp2Desc: "على عكس الأماكن الأخرى، لا نطلب أي رسوم إضافية مقابل فيديو الرؤية الليلية. إنه مشمول في السعر!",
+        exp3Title: "خيار الأزياء مجاناً",
+        exp3Desc: "يمكنك اختيار اللعب 'بزي تنكري' أو 'بملابسك العادية' أثناء الحجز. نوفر الأزياء مجاناً.",
+        exp4Title: "إلغاء وتعديل مرن",
+        exp4Desc: "تغيرت خطتك؟ يمكنك الإلغاء مجاناً قبل 48 ساعة من الجلسة، أو تعديل الموعد قبل 24 ساعة.",
+        faqTitle: "الأسئلة الشائعة (FAQ)",
+        bookEyebrow: "05 / الحجز الإلكتروني",
+        bookTitle: "اختر جلستك واحصل على رمز QR",
+        bookSubtitle: "اختر الوقت المتاح بتوقيت إسطنبول. نظام حجز فوري محمي ضد تضارب المواعيد.",
+        manageExistingBtn: "إدارة حجزي الحالي / العثور على QR",
+        step1Label: "1. اختر الغرفة",
+        tabLabMeta: "رعب • 2–6 لاعبين • أسهل",
+        tabVoltMeta: "صعب • 3–6 لاعبين • مستوى محترف",
+        step2DateLabel: "2. اختر التاريخ",
+        dateHint: "نصيحة: اختر الغد أو الأيام القادمة لمشاهدة جميع الأوقات المتاحة.",
+        step2PlayersLabel: "3. عدد اللاعبين",
+        step2SlotLabel: "4. الأوقات المتاحة (بتوقيت إسطنبول)",
+        fullDayTitle: "جميع الجلسات محجوزة لهذا اليوم!",
+        fullDayDesc: "يرجى اختيار تاريخ آخر أو تجربة الغرفة الأخرى.",
+        costumeLabel: "5. اختيار الزي (اختياري • مجاني)",
+        costumeYesTitle: "بزي تنكري",
+        costumeYesDesc: "نوفر لك الزي مجاناً. عش أجواء القصة بالكامل.",
+        costumeNoTitle: "بدون زي تنكري",
+        costumeNoDesc: "العب بملابسك العادية المريحة.",
+        nameLabel: "الاسم الكامل (قائد الفريق) *",
+        emailLabel: "البريد الإلكتروني (لإرسال تذكرة QR) *",
+        confirmBookingBtn: "تأكيد الحجز وإنشاء تذكرة QR",
+        summaryTitle: "ملخص الحجز",
+        payAtDoorBadge: "الدفع عند الوصول",
+        sumRoom: "الغرفة المختارة:",
+        sumDate: "التاريخ:",
+        sumTime: "وقت الجلسة (إسطنبول):",
+        sumPlayers: "عدد اللاعبين:",
+        sumCostume: "الزي:",
+        sumVideo: "فيديو الرؤية الليلية:",
+        freeIncluded: "مشمول مجاناً (₺0)",
+        sumTotalLabel: "الإجمالي المستحق عند الوصول:",
+        sumPriceNote: "لا يوجد خصم أونلاين الآن. يتم الدفع عند الوصول إلى فرع كايا شهير.",
+        qrBoxTitle: "كيف تستلم تذكرة QR الخاصة بك؟",
+        qrBoxDesc: "بمجرد التأكيد، يظهر رمز QR فوراً على الشاشة، ويُحفظ على جهازك ويُرسل لبريدك الإلكتروني. كما يمكنك الوصول إليه دائماً من زر 'تذكرتي QR' في الأعلى.",
+        footerBio: "تجربة غرف الرعب والهروب الحديثة في كايا شهير، إسطنبول. اختبر فريقك في Lab 15 و The Volt!",
+        socialLabel: "حسابات التواصل الاجتماعي (سيتم ربطها قريباً)",
+        venueHeading: "الموقع والتواصل",
+        directionsBtn: "اتجاهات الخريطة",
+        reviewsBtn: "تقييمات جوجل",
+        hoursHeading: "ساعات العمل",
+        daysLabel: "أيام العمل:",
+        daysVal: "مفتوح يومياً",
+        hoursLabel: "الساعات:",
+        lastGameLabel: "بداية آخر جلسة:",
+        adminHeading: "لوحة الموظفين والعرض التجريبي",
+        adminDesc: "افتح الإعدادات لتجربة خيارات التسعير أو إغلاق الأوقات المحجوزة هاتفياً.",
+        openAdminBtn: "إعدادات الإدارة والعرض",
+        qrModalTitle: "تذكرة الدخول QR جاهزة!",
+        qrModalSub: "أظهر رمز QR هذا للموظف عند الوصول. تم إرساله لبريدك وحفظه على جهازك.",
+        downloadQrBtn: "تحميل رمز QR",
+        allTicketsBtn: "جميع تذاكري",
+        myPassesTitle: "تذاكر QR وإدارة الحجوزات",
+        myPassesDesc: "اعرض تذكرتك المحفوظة، أو قم بالإلغاء قبل 48 ساعة، أو غيّر موعد جلستك.",
+        searchBtn: "بحث",
+        reschedTitle: "تغيير موعد الجلسة",
+        reschedNote: "يظل حجزك الأصلي محفوظاً حتى يتم تأكيد الموعد الجديد.",
+        newDateLabel: "التاريخ الجديد",
+        newTimeLabel: "الوقت المتاح الجديد",
+        confirmReschedBtn: "تأكيد الموعد الجديد",
+      }
+    };
+
+    const faqData = {
+      tr: [
+        { q: "Kayaşehir'deki yeriniz tam olarak nerede?", a: "Locked In, Başakşehir / Kayaşehir merkez bölgesinde yer almaktadır. Rezervasyon onay ekranınızda ve e-postanızda konum pinimiz yer alır; alt kısımdaki 'Yol Tarifi' butonunu da kullanabilirsiniz." },
+        { q: "Ödemeyi nasıl ve ne zaman yapıyoruz?", a: "Web sitemizden hiçbir ön ödeme yapmadan ücretsiz rezervasyon oluşturursunuz. Ödemeyi oyun saatinde şubemize geldiğinizde gerçekleştirirsiniz." },
+        { q: "Oyun içi videolarımız gerçekten ücretsiz mi?", a: "Evet! Oyun sırasında gece görüş kameralarımızla kaydedilen en heyecanlı anlarınız bilet ücretine dahildir; ekstra hiçbir ücret talep edilmez." },
+        { q: "Yaş sınırı kaçtır? 13–15 yaş grubu girebilir mi?", a: "Lab 15 odası için minimum yaş 16'dır (2–6 kişi). The Volt odası için minimum yaş 13'tür (3–6 kişi). Rezervasyon yapan kişi tüm oyuncuların yaş sınırını karşıladığını onaylamalıdır." },
+        { q: "Çok korkarsam oyundan çıkabilir miyim?", a: "Kesinlikle! İçeride 'Çıkmak İstiyorum' işareti bulunur. Devam edemeyeceğinizi hissettiğiniz anda bu işareti vererek güvenli bir şekilde oyundan çıkabilirsiniz." },
+        { q: "Rezervasyonumu iptal edebilir veya saatini değiştirebilir miyim?", a: "Evet. Seans başlangıcına en az 48 saat kala rezervasyonunuzu tek tıkla iptal edebilirsiniz. Saat değişikliği (reschedule) ise seansa 24 saat kalaya kadar yapılabilir." }
+      ],
+      en: [
+        { q: "Where exactly in Kayaşehir is Locked In located?", a: "We are located in central Kayaşehir, Başakşehir / Istanbul. Your booking confirmation and the 'Get Directions' button in the footer provide direct map navigation." },
+        { q: "How and when do we pay?", a: "No upfront online payment is required. You book your slot online for free and pay when you arrive at the venue." },
+        { q: "Are the in-game videos really free?", a: "Yes! Our night-vision cameras capture your team's best reactions inside, and your highlight video is 100% included in the ticket price." },
+        { q: "What are the age limits? Can 13–15 year olds play?", a: "Lab 15 requires all players to be at least 16 years old (2–6 players). The Volt allows players aged 13 and older (3–6 players)." },
+        { q: "What if I get too scared inside?", a: "There is an 'I Want to Exit' signal inside the room. If you ever feel overwhelmed, give the signal and staff will let you out immediately." },
+        { q: "Can I cancel or reschedule my booking?", a: "Yes. You can cancel at least 48 hours before your session starts, or reschedule to another open slot up to 24 hours before your session." }
+      ],
+      ar: [
+        { q: "أين يقع مكان Locked In في كايا شهير؟", a: "نقع في مركز كايا شهير، باشاك شهير / إسطنبول. ستجد رابط الخريطة المباشر في تذكرة الحجز وفي زر 'اتجاهات الخريطة' أسفل الصفحة." },
+        { q: "متى وكيف يتم الدفع؟", a: "لا يُطلب أي دفع مسبق عبر الموقع. تحجز موعدك مجاناً وتدفع عند وصولك إلى المكان." },
+        { q: "هل فيديو اللعب مجاني حقاً؟", a: "نعم! كاميرات الرؤية الليلية تسجل أجمل لحظات فريقك، والفيديو مشمول بالكامل في سعر التذكرة دون أي رسوم إضافية." },
+        { q: "ما هو الحد الأدنى للعمر؟ هل يمكن لمن أعمارهم 13–15 اللعب؟", a: "غرفة Lab 15 تتطلب عمر 16 سنة فما فوق (2–6 لاعبين). غرفة The Volt متاحة من عمر 13 سنة فما فوق (3–6 لاعبين)." },
+        { q: "ماذا لو شعرت بالخوف الشديد وأردت الخروج؟", a: "توجد إشارة 'أريد الخروج' داخل الغرفة. بمجرد إعطاء الإشارة سيقوم الفريق بإخراجك فوراً وبأمان." },
+        { q: "هل يمكنني إلغاء الحجز أو تغيير الموعد؟", a: "نعم، يمكنك الإلغاء قبل 48 ساعة على الأقل من موعد الجلسة، أو تعديل الموعد قبل 24 ساعة." }
+      ]
+    };
+
+    // 2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    let currentLang = 'tr';
+    const ALL_SLOTS = ['12:00', '13:30', '15:00', '16:30', '18:00', '19:30', '21:00'];
+
+    const ROOM_CONFIG = {
+      lab15: { name: 'LAB 15', minAge: 16, minPlayers: 2, maxPlayers: 6 },
+      volt: { name: 'THE VOLT', minAge: 13, minPlayers: 3, maxPlayers: 6 }
+    };
+
+    let bookingState = {
+      room: 'lab15',
+      date: '',
+      time: '',
+      players: 2,
+      costume: 'costumed'
+    };
+
+    let adminSettings = JSON.parse(localStorage.getItem('lockedin_admin') || '{"priceMode":"group","reschedHours":24}');
+    let bookingsDB = JSON.parse(localStorage.getItem('lockedin_bookings') || '[]');
+    let blockedSlots = JSON.parse(localStorage.getItem('lockedin_blocked') || '[]');
+
+    // Seed a "Fully Booked" demo day (3 days from today for Lab 15) to demonstrate FR2 clearly
+    function getTomorrowStr(offsetDays = 1) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return d.toISOString().split('T')[0];
+    }
+
+    const demoFullDate = getTomorrowStr(4);
+    if (!localStorage.getItem('lockedin_seeded')) {
+      ALL_SLOTS.forEach(t => {
+        blockedSlots.push({ room: 'lab15', date: demoFullDate, time: t, reason: 'Demo Full Day' });
+      });
+      // Also pre-book 18:00 tomorrow so users see booked vs open slots
+      blockedSlots.push({ room: 'lab15', date: getTomorrowStr(1), time: '18:00', reason: 'Reserved' });
+      localStorage.setItem('lockedin_blocked', JSON.stringify(blockedSlots));
+      localStorage.setItem('lockedin_seeded', '1');
+    }
+
+    // 3. LANGUAGE SWITCHING (TR / EN / AR)
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+      ['tr', 'en', 'ar'].forEach(code => {
+        const btn = document.getElementById(`lang-${code}`);
+        if (code === lang) {
+          btn.className = "px-2 py-1 rounded-md transition bg-blood text-white";
+        } else {
+          btn.className = "px-2 py-1 rounded-md transition text-zinc-400 hover:text-white";
+        }
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang] && i18n[lang][key]) {
+          el.innerHTML = i18n[lang][key];
+        }
+      });
+
+      renderFaq();
+      updatePlayerDropdown();
+      updatePriceSummary();
+      renderTimeSlots();
+      updateSavedBadge();
+    }
+
+    function renderFaq() {
+      const container = document.getElementById('faqContainer');
+      const items = faqData[currentLang] || faqData.tr;
+      container.innerHTML = items.map((item, idx) => `
+        <div class="p-5">
+          <button onclick="toggleFaq(${idx})" class="w-full flex items-center justify-between text-start gap-4 font-bold text-sm sm:text-base text-white hover:text-amberWarn transition">
+            <span>${item.q}</span>
+            <span id="faqIcon-${idx}" class="text-blood font-mono text-xl shrink-0">+</span>
+          </button>
+          <div id="faqAns-${idx}" class="hidden mt-2.5 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            ${item.a}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFaq(idx) {
+      const ans = document.getElementById(`faqAns-${idx}`);
+      const icon = document.getElementById(`faqIcon-${idx}`);
+      const isHidden = ans.classList.contains('hidden');
+      ans.classList.toggle('hidden');
+      icon.textContent = isHidden ? '−' : '+';
+    }
+
+    // 4. BOOKING ENGINE LOGIC (FR1 - FR10)
+    function selectRoomAndScroll(roomKey) {
+      setBookingRoom(roomKey);
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function setBookingRoom(roomKey) {
+      bookingState.room = roomKey;
+      bookingState.time = '';
+
+      const labTab = document.getElementById('roomTab-lab15');
+      const voltTab = document.getElementById('roomTab-volt');
+      if (roomKey === 'lab15') {
+        labTab.className = "p-4 rounded-xl border-2 border-blood bg-blood/10 text-left transition";
+        voltTab.className = "p-4 rounded-xl border border-zinc-800 bg-panel hover:border-zinc-600 text-left transition";
+      } else {
+        voltTab.className = "p-4 rounded-xl border-2 border-amberWarn bg-amberWarn/10 text-left transition";
+        labTab.className = "p-4 rounded-xl border border-zinc-800 bg-panel hover:border-zinc-600 text-left transition";
+      }
+
+      updatePlayerDropdown();
+      renderTimeSlots();
+      updatePriceSummary();
+    }
+
+    function updatePlayerDropdown() {
+      const cfg = ROOM_CONFIG[bookingState.room];
+      const select = document.getElementById('playerCount');
+      const prevVal = parseInt(select.value || cfg.minPlayers, 10);
+      select.innerHTML = '';
+
+      for (let i = cfg.minPlayers; i <= cfg.maxPlayers; i++) {
+        const opt = document.createElement('option');
+        opt.value = i;
+        const unit = currentLang === 'tr' ? 'Oyuncu' : (currentLang === 'ar' ? 'لاعبين' : 'Players');
+        opt.textContent = `${i} ${unit}`;
+        select.appendChild(opt);
+      }
+
+      bookingState.players = (prevVal >= cfg.minPlayers && prevVal <= cfg.maxPlayers) ? prevVal : cfg.minPlayers;
+      select.value = bookingState.players;
+
+      // Update hints & age checkbox text
+      const limitHint = document.getElementById('roomLimitHint');
+      const ageText = document.getElementById('ageConfirmText');
+      if (currentLang === 'tr') {
+        limitHint.textContent = `${cfg.name} için en az ${cfg.minPlayers}, en fazla ${cfg.maxPlayers} oyuncu.`;
+        ageText.innerHTML = `Gruptaki <strong>her oyuncunun</strong> seçilen oda için minimum yaş sınırını (<span class="text-red-400 font-bold">${cfg.minAge} yaş</span>) karşıladığını onaylıyorum.`;
+      } else if (currentLang === 'en') {
+        limitHint.textContent = `${cfg.name} requires ${cfg.minPlayers} to ${cfg.maxPlayers} players.`;
+        ageText.innerHTML = `I confirm that <strong>every player</strong> in our group meets the minimum age requirement (<span class="text-red-400 font-bold">${cfg.minAge}+ years</span>) for ${cfg.name}.`;
+      } else {
+        limitHint.textContent = `غرفة ${cfg.name} تتطلب من ${cfg.minPlayers} إلى ${cfg.maxPlayers} لاعبين.`;
+        ageText.innerHTML = `أؤكد أن <strong>جميع اللاعبين</strong> في مجموعتنا يستوفون الحد الأدنى للعمر (<span class="text-red-400 font-bold">${cfg.minAge} سنة</span>) لغرفة ${cfg.name}.`;
+      }
+    }
+
+    function isSlotTaken(room, date, time) {
+      const inBookings = bookingsDB.some(b => b.status === 'confirmed' && b.room === room && b.date === date && b.time === time);
+      const inBlocked = blockedSlots.some(s => s.room === room && s.date === date && s.time === time);
+      return inBookings || inBlocked;
+    }
+
+    function isPastSlotIstanbul(dateStr, timeStr) {
+      // Compare against current Istanbul time (UTC+3)
+      const now = new Date();
+      const slotDt = new Date(`${dateStr}T${timeStr}:00+03:00`);
+      return slotDt <= now;
+    }
+
+    function renderTimeSlots() {
+      const dateVal = document.getElementById('bookingDate').value;
+      bookingState.date = dateVal;
+      const grid = document.getElementById('timeSlotsGrid');
+      const fullBanner = document.getElementById('fullyBookedBanner');
+      grid.innerHTML = '';
+
+      let availableCount = 0;
+
+      ALL_SLOTS.forEach(slot => {
+        const taken = isSlotTaken(bookingState.room, dateVal, slot);
+        const past = isPastSlotIstanbul(dateVal, slot);
+        const disabled = taken || past;
+        if (!disabled) availableCount++;
+
+        const isSelected = (bookingState.time === slot && !disabled);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = disabled;
+
+        if (disabled) {
+          btn.className = "py-2.5 px-2 rounded-xl bg-zinc-900/60 border border-zinc-800/80 text-zinc-600 font-mono text-xs line-through cursor-not-allowed flex flex-col items-center";
+          const tag = past ? (currentLang === 'tr' ? 'GEÇTİ' : 'PAST') : (currentLang === 'tr' ? 'DOLU' : (currentLang === 'ar' ? 'محجوز' : 'FULL'));
+          btn.innerHTML = `<span>${slot}</span><span class="text-[9px] mt-0.5">${tag}</span>`;
+        } else if (isSelected) {
+          btn.className = "py-2.5 px-2 rounded-xl bg-blood border-2 border-red-300 text-white font-mono text-xs font-bold shadow-lg shadow-blood/30 flex flex-col items-center";
+          const tag = currentLang === 'tr' ? 'SEÇİLDİ' : (currentLang === 'ar' ? 'محدد' : 'SELECTED');
+          btn.innerHTML = `<span>${slot}</span><span class="text-[9px] mt-0.5">${tag}</span>`;
+        } else {
+          btn.className = "py-2.5 px-2 rounded-xl bg-panel hover:bg-zinc-800 border border-zinc-700 hover:border-nightGreen text-white font-mono text-xs font-semibold transition flex flex-col items-center";
+          const tag = currentLang === 'tr' ? 'MÜSAİT' : (currentLang === 'ar' ? 'متاح' : 'OPEN');
+          btn.innerHTML = `<span>${slot}</span><span class="text-[9px] text-nightGreen mt-0.5">${tag}</span>`;
+          btn.onclick = () => {
+            bookingState.time = slot;
+            renderTimeSlots();
+            updatePriceSummary();
+          };
+        }
+        grid.appendChild(btn);
+      });
+
+      if (availableCount === 0) {
+        fullBanner.classList.remove('hidden');
+      } else {
+        fullBanner.classList.add('hidden');
+      }
+
+      updatePriceSummary();
+    }
+
+    function setCostume(choice) {
+      bookingState.costume = choice;
+      const yesBtn = document.getElementById('costume-costumed');
+      const noBtn = document.getElementById('costume-none');
+      if (choice === 'costumed') {
+        yesBtn.className = "p-3.5 rounded-xl border-2 border-amberWarn bg-amberWarn/10 text-left transition";
+        noBtn.className = "p-3.5 rounded-xl border border-zinc-800 bg-panel hover:border-zinc-600 text-left transition";
+      } else {
+        noBtn.className = "p-3.5 rounded-xl border-2 border-amberWarn bg-amberWarn/10 text-left transition";
+        yesBtn.className = "p-3.5 rounded-xl border border-zinc-800 bg-panel hover:border-zinc-600 text-left transition";
+      }
+      updatePriceSummary();
+    }
+
+    function calculateTotalTry(players) {
+      if (adminSettings.priceMode === 'person') {
+        return 1200 * players;
+      }
+      return 1200;
+    }
+
+    function updatePriceSummary() {
+      const cfg = ROOM_CONFIG[bookingState.room];
+      const players = parseInt(document.getElementById('playerCount').value || cfg.minPlayers, 10);
+      bookingState.players = players;
+
+      document.getElementById('sumRoomVal').textContent = `${cfg.name} (${cfg.minAge}+)`;
+      document.getElementById('sumDateVal').textContent = bookingState.date || '—';
+      document.getElementById('sumTimeVal').textContent = bookingState.time || (currentLang === 'tr' ? 'Seçilmedi' : (currentLang === 'ar' ? 'لم يُحدد' : 'Not selected'));
+
+      const pUnit = currentLang === 'tr' ? 'Oyuncu' : (currentLang === 'ar' ? 'لاعبين' : 'Players');
+      document.getElementById('sumPlayersVal').textContent = `${players} ${pUnit}`;
+
+      const cText = bookingState.costume === 'costumed'
+        ? (currentLang === 'tr' ? 'Kostümlü (Ücretsiz)' : (currentLang === 'ar' ? 'بزي تنكري (مجاني)' : 'With Costume (Free)'))
+        : (currentLang === 'tr' ? 'Kostümsüz' : (currentLang === 'ar' ? 'بدون زي' : 'Own Clothes'));
+      document.getElementById('sumCostumeVal').textContent = cText;
+
+      const total = calculateTotalTry(players);
+      document.getElementById('sumTotalPrice').textContent = `₺${total.toLocaleString('tr-TR')}`;
+    }
+
+    // 5. SUBMIT BOOKING (FR3, FR4, FR5, FR6, FR7, FR8)
+    function submitBooking() {
+      const errBox = document.getElementById('bookingErrorBox');
+      errBox.classList.add('hidden');
+
+      const name = document.getElementById('customerName').value.trim();
+      const email = document.getElementById('customerEmail').value.trim();
+      const whatsapp = document.getElementById('customerWhatsapp').value.trim();
+      const ageConfirmed = document.getElementById('ageConfirmCheck').checked;
+      const cfg = ROOM_CONFIG[bookingState.room];
+      const players = parseInt(document.getElementById('playerCount').value, 10);
+
+      // FR4 Validations
+      if (!bookingState.date || !bookingState.time) {
+        return showBookingError(currentLang === 'tr' ? 'Lütfen müsait bir tarih ve seans saati seçin.' : 'Please select an available date and session time.');
+      }
+      if (isPastSlotIstanbul(bookingState.date, bookingState.time)) {
+        return showBookingError(currentLang === 'tr' ? 'Geçmiş bir seans seçilemez. Lütfen ileri bir saat seçin.' : 'Selected session must be in the future.');
+      }
+      if (players < cfg.minPlayers || players > cfg.maxPlayers) {
+        return showBookingError(currentLang === 'tr' ? `Oyuncu sayısı ${cfg.minPlayers} ile ${cfg.maxPlayers} arasında olmalıdır.` : `Group size must be between ${cfg.minPlayers} and ${cfg.maxPlayers}.`);
+      }
+      if (!name || name.length < 2) {
+        return showBookingError(currentLang === 'tr' ? 'Lütfen ekip sorumlusunun ad ve soyadını girin.' : 'Please enter the group leader full name.');
+      }
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        return showBookingError(currentLang === 'tr' ? 'Lütfen geçerli bir e-posta adresi girin (QR kodunuz buraya gönderilecek).' : 'Please enter a valid email address.');
+      }
+      const digitsOnly = whatsapp.replace(/\D/g, '');
+      if (digitsOnly.length < 10) {
+        return showBookingError(currentLang === 'tr' ? 'Lütfen geçerli bir WhatsApp telefon numarası girin (Hatırlatma ve ücretsiz video gönderimi için gereklidir).' : 'Please enter a valid WhatsApp phone number for reminders and free video delivery.');
+      }
+      if (!ageConfirmed) {
+        return showBookingError(currentLang === 'tr' ? `Devam etmek için tüm oyuncuların en az ${cfg.minAge} yaşında olduğunu onaylamalısınız.` : `You must confirm every player meets the ${cfg.minAge}+ age requirement.`);
+      }
+
+      // FR5 Atomic Double-Booking Check (Re-reading latest storage)
+      bookingsDB = JSON.parse(localStorage.getItem('lockedin_bookings') || '[]');
+      if (isSlotTaken(bookingState.room, bookingState.date, bookingState.time)) {
+        renderTimeSlots();
+        return showBookingError(currentLang === 'tr' ? 'Üzgünüz! Bu seans az önce başka bir ekip tarafından rezerve edildi. Lütfen başka bir saat seçin.' : 'Sorry! This slot was just booked by another group. Please pick another time.');
+      }
+
+      // Create Confirmed Booking
+      const refCode = 'LKD-' + Math.floor(100000 + Math.random() * 900000);
+      const totalTry = calculateTotalTry(players);
+      const newBooking = {
+        ref: refCode,
+        room: bookingState.room,
+        roomName: cfg.name,
+        date: bookingState.date,
+        time: bookingState.time,
+        players,
+        costume: bookingState.costume,
+        name,
+        email,
+        whatsapp,
+        totalTry,
+        status: 'confirmed',
+        createdAt: new Date().toISOString()
+      };
+
+      bookingsDB.unshift(newBooking);
+      localStorage.setItem('lockedin_bookings', JSON.stringify(bookingsDB));
+
+      // Reset slot selection & refresh UI
+      bookingState.time = '';
+      renderTimeSlots();
+      updateSavedBadge();
+      openQrSuccessModal(newBooking);
+    }
+
+    function showBookingError(msg) {
+      const errBox = document.getElementById('bookingErrorBox');
+      errBox.textContent = '⚠️ ' + msg;
+      errBox.classList.remove('hidden');
+      errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // 6. INSTANT QR CODE MODAL & EASY ACCESS (FR7 & FR8)
+    let latestQrBooking = null;
+
+    function openQrSuccessModal(booking) {
+      latestQrBooking = booking;
+      const qrBox = document.getElementById('qrcodeContainer');
+      qrBox.innerHTML = '';
+
+      const qrPayload = JSON.stringify({
+        venue: "LOCKED IN KAYASEHIR",
+        ref: booking.ref,
+        room: booking.roomName,
+        date: booking.date,
+        time: booking.time + " IST",
+        players: booking.players,
+        due: booking.totalTry + " TRY"
+      });
+
+      new QRCode(qrBox, {
+        text: qrPayload,
+        width: 170,
+        height: 170,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+
+      document.getElementById('qrRefCode').textContent = booking.ref;
+      document.getElementById('qrSummaryLine').textContent = `${booking.roomName} • ${booking.date} • ${booking.time} (IST)`;
+
+      document.getElementById('qrTicketDetails').innerHTML = `
+        <div class="flex justify-between"><span class="text-zinc-400">Ekip Sorumlusu:</span><span class="text-white font-semibold">${booking.name}</span></div>
+        <div class="flex justify-between"><span class="text-zinc-400">E-Posta (Gönderildi):</span><span class="text-zinc-200 font-mono">${booking.email}</span></div>
+        <div class="flex justify-between"><span class="text-zinc-400">WhatsApp (Hatırlatma & Video):</span><span class="text-nightGreen font-mono">${booking.whatsapp || '—'}</span></div>
+        <div class="flex justify-between"><span class="text-zinc-400">Kişi / Kostüm:</span><span class="text-white">${booking.players} Kişi • ${booking.costume === 'costumed' ? 'Kostümlü' : 'Kostümsüz'}</span></div>
+        <div class="flex justify-between"><span class="text-zinc-400">Kapıda Ödenecek Tutar:</span><span class="text-amberWarn font-bold">₺${booking.totalTry.toLocaleString('tr-TR')}</span></div>
+        <div class="pt-1.5 border-t border-zinc-800 text-[11px] text-zinc-400">📍 Kayaşehir Merkez, Başakşehir / İstanbul • Lütfen 10 dk erken gelin.</div>
+      `;
+
+      document.getElementById('qrSuccessModal').classList.remove('hidden');
+    }
+
+    function closeQrSuccessModal() {
+      document.getElementById('qrSuccessModal').classList.add('hidden');
+    }
+
+    function downloadQrImage() {
+      const img = document.querySelector('#qrcodeContainer img');
+      const canvas = document.querySelector('#qrcodeContainer canvas');
+      const dataUrl = img ? img.src : (canvas ? canvas.toDataURL('image/png') : null);
+      if (!dataUrl || !latestQrBooking) return;
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = `LockedIn-QR-${latestQrBooking.ref}.png`;
+      a.click();
+      showToast('✅ QR biletiniz cihazınıza indirildi!');
+    }
+
+    function updateSavedBadge() {
+      const activeCount = bookingsDB.filter(b => b.status === 'confirmed').length;
+      const badge = document.getElementById('savedBadgeCount');
+      if (activeCount > 0) {
+        badge.textContent = activeCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    // 7. MANAGE BOOKINGS: CANCEL (FR9) & RESCHEDULE (FR10)
+    function openMyPassesModal() {
+      document.getElementById('myPassesModal').classList.remove('hidden');
+      renderSavedBookings();
+    }
+
+    function closeMyPassesModal() {
+      document.getElementById('myPassesModal').classList.add('hidden');
+    }
+
+    function hoursUntilSession(dateStr, timeStr) {
+      const sessionDt = new Date(`${dateStr}T${timeStr}:00+03:00`);
+      const now = new Date();
+      return (sessionDt - now) / (1000 * 60 * 60);
+    }
+
+    function renderSavedBookings() {
+      const query = (document.getElementById('lookupInput').value || '').trim().toLowerCase();
+      const list = document.getElementById('savedBookingsList');
+      const filtered = bookingsDB.filter(b => !query || b.ref.toLowerCase().includes(query) || b.email.toLowerCase().includes(query));
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="p-6 text-center text-xs sm:text-sm text-zinc-400 bg-panel rounded-xl border border-zinc-800">Henüz kayıtlı bir rezervasyon bulunamadı. Yukarıdan yeni bir seans oluşturabilirsiniz.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(b => {
+        const hrsLeft = hoursUntilSession(b.date, b.time);
+        const canCancel = b.status === 'confirmed' && hrsLeft >= 48;
+        const canResched = b.status === 'confirmed' && hrsLeft >= adminSettings.reschedHours;
+
+        return `
+          <div class="bg-panel border ${b.status === 'confirmed' ? 'border-zinc-700' : 'border-zinc-800 opacity-60'} rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-mono font-bold text-amberWarn text-sm">${b.ref}</span>
+                <span class="mx-2 text-zinc-600">|</span>
+                <span class="font-display text-lg text-white tracking-wide">${b.roomName}</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold ${b.status === 'confirmed' ? 'bg-nightGreen/15 text-nightGreen' : 'bg-red-950 text-red-400'}">
+                ${b.status === 'confirmed' ? 'AKTİF BİLET' : 'İPTAL EDİLDİ'}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-zinc-300">
+              <div><span class="text-zinc-500 block">Tarih & Saat</span><strong>${b.date} • ${b.time}</strong></div>
+              <div><span class="text-zinc-500 block">Oyuncu</span><strong>${b.players} Kişi</strong></div>
+              <div><span class="text-zinc-500 block">Kapıda Ödeme</span><strong class="text-amberWarn">₺${b.totalTry.toLocaleString('tr-TR')}</strong></div>
+              <div><span class="text-zinc-500 block">İsim</span><strong>${b.name}</strong></div>
+            </div>
+
+            ${b.status === 'confirmed' ? `
+              <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-zinc-800">
+                <button onclick='closeMyPassesModal(); openQrSuccessModal(${JSON.stringify(b)})' class="px-3 py-1.5 rounded-lg bg-nightGreen text-black font-bold text-xs">
+                  📲 QR Kodu Göster
+                </button>
+                <button onclick="openRescheduleModal('${b.ref}')" ${canResched ? '' : 'disabled'} class="px-3 py-1.5 rounded-lg ${canResched ? 'bg-zinc-800 hover:bg-zinc-700 text-white' : 'bg-zinc-900 text-zinc-600 cursor-not-allowed'} text-xs font-semibold">
+                  🕒 Saati Değiştir (${adminSettings.reschedHours}s+)
+                </button>
+                <button onclick="cancelBooking('${b.ref}')" ${canCancel ? '' : 'disabled'} class="px-3 py-1.5 rounded-lg ${canCancel ? 'bg-blood/20 hover:bg-blood text-red-200 hover:text-white' : 'bg-zinc-900 text-zinc-600 cursor-not-allowed'} text-xs font-semibold">
+                  ✕ İptal Et (48s+)
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function cancelBooking(ref) {
+      const idx = bookingsDB.findIndex(b => b.ref === ref);
+      if (idx === -1) return;
+      const b = bookingsDB[idx];
+      if (hoursUntilSession(b.date, b.time) < 48) {
+        return showToast('⚠️ İptal işlemi seansa en az 48 saat kala yapılabilir.');
+      }
+      bookingsDB[idx].status = 'cancelled';
+      localStorage.setItem('lockedin_bookings', JSON.stringify(bookingsDB));
+      renderTimeSlots();
+      renderSavedBookings();
+      updateSavedBadge();
+      showToast('✅ Rezervasyon iptal edildi ve seans yeniden müsait hale getirildi.');
+    }
+
+    let reschedRef = null;
+    function openRescheduleModal(ref) {
+      reschedRef = ref;
+      const b = bookingsDB.find(x => x.ref === ref);
+      if (!b) return;
+      const dateInput = document.getElementById('reschedDate');
+      dateInput.min = getTomorrowStr(0);
+      dateInput.value = b.date;
+      populateReschedTimes();
+      document.getElementById('rescheduleModal').classList.remove('hidden');
+    }
+
+    function closeRescheduleModal() {
+      document.getElementById('rescheduleModal').classList.add('hidden');
+    }
+
+    function populateReschedTimes() {
+      const b = bookingsDB.find(x => x.ref === reschedRef);
+      const newDate = document.getElementById('reschedDate').value;
+      const sel = document.getElementById('reschedTime');
+      sel.innerHTML = '';
+      ALL_SLOTS.forEach(slot => {
+        if (!isSlotTaken(b.room, newDate, slot) && !isPastSlotIstanbul(newDate, slot)) {
+          const opt = document.createElement('option');
+          opt.value = slot;
+          opt.textContent = `${slot} (Müsait)`;
+          sel.appendChild(opt);
+        }
+      });
+    }
+
+    function confirmReschedule() {
+      const idx = bookingsDB.findIndex(x => x.ref === reschedRef);
+      if (idx === -1) return;
+      const newDate = document.getElementById('reschedDate').value;
+      const newTime = document.getElementById('reschedTime').value;
+      const b = bookingsDB[idx];
+
+      if (!newDate || !newTime || isSlotTaken(b.room, newDate, newTime)) {
+        const err = document.getElementById('reschedError');
+        err.textContent = 'Lütfen geçerli ve müsait bir yeni saat seçin.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      // Atomic swap: original booking held until new slot confirmed
+      bookingsDB[idx].date = newDate;
+      bookingsDB[idx].time = newTime;
+      localStorage.setItem('lockedin_bookings', JSON.stringify(bookingsDB));
+
+      closeRescheduleModal();
+      renderTimeSlots();
+      renderSavedBookings();
+      showToast(`✅ Seansınız ${newDate} ${newTime} olarak güncellendi!`);
+    }
+
+    // 8. ADMIN & CLIENT PITCH CONTROLS
+    function openAdminModal() {
+      document.getElementById('adminPriceMode').value = adminSettings.priceMode;
+      document.getElementById('adminReschedHours').value = String(adminSettings.reschedHours);
+      document.getElementById('blockDate').value = getTomorrowStr(1);
+      document.getElementById('adminModal').classList.remove('hidden');
+    }
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.add('hidden');
+    }
+    function applyAdminSettings() {
+      adminSettings.priceMode = document.getElementById('adminPriceMode').value;
+      adminSettings.reschedHours = parseInt(document.getElementById('adminReschedHours').value, 10);
+      localStorage.setItem('lockedin_admin', JSON.stringify(adminSettings));
+      updatePriceSummary();
+      document.getElementById('policyTextInline').textContent = `${adminSettings.reschedHours} saat`;
+      showToast('✅ Ayarlar canlı olarak güncellendi.');
+    }
+    function staffBlockSlot() {
+      const room = document.getElementById('blockRoom').value;
+      const date = document.getElementById('blockDate').value;
+      const time = document.getElementById('blockTime').value;
+      if (!date) return;
+      blockedSlots.push({ room, date, time, reason: 'Staff Blocked' });
+      localStorage.setItem('lockedin_blocked', JSON.stringify(blockedSlots));
+      renderTimeSlots();
+      showToast(`🔒 ${room.toUpperCase()} • ${date} ${time} seansı kapatıldı.`);
+    }
+
+    function showSocialToast(network) {
+      showToast(`🔗 ${network} hesabı yakında bağlanacak!`);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toastBanner');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 3600);
+    }
+
+    // 9. ANIMATED NON-REALISTIC SURVEILLANCE VIDEOS & WEB AUDIO THRILLER SOUND
+    let activeClip = 0;
+    let nightFilterOn = true;
+    let jumpScareFlash = 0;
+    let audioCtx = null;
+    let audioPlaying = false;
+    let droneOsc = null;
+
+    const clipsMeta = [
+      { badge: 'CAM-01 • LAB 15 KORİDOR', mode: 'night', titleKey: 'clip1Title', descKey: 'clip1Desc' },
+      { badge: 'CAM-02 • KIRMIZI ODA', mode: 'red', titleKey: 'clip2Short', descKey: 'clip2Meta' },
+      { badge: 'CAM-03 • THE VOLT LAZER', mode: 'amber', titleKey: 'clip3Short', descKey: 'clip3Meta' }
+    ];
+
+    function switchCctvClip(idx) {
+      activeClip = idx;
+      [0, 1, 2].forEach(i => {
+        const b = document.getElementById(`clipBtn-${i}`);
+        b.className = i === idx
+          ? "w-full text-left p-3.5 rounded-xl bg-panel border-2 border-blood transition flex items-start gap-3"
+          : "w-full text-left p-3.5 rounded-xl bg-surface border border-zinc-800 hover:border-zinc-600 transition flex items-start gap-3";
+      });
+      const meta = clipsMeta[idx];
+      document.getElementById('activeCamBadge').textContent = meta.badge;
+      const canvas = document.getElementById('cctvVideoCanvas');
+      canvas.classList.remove('night-vision', 'red-room-filter');
+      if (meta.mode === 'night' && nightFilterOn) canvas.classList.add('night-vision');
+      if (meta.mode === 'red') canvas.classList.add('red-room-filter');
+      triggerJumpScarePulse();
+    }
+
+    function toggleNightVisionFilter() {
+      nightFilterOn = !nightFilterOn;
+      const canvas = document.getElementById('cctvVideoCanvas');
+      canvas.classList.toggle('night-vision', nightFilterOn);
+    }
+
+    function triggerJumpScarePulse() {
+      jumpScareFlash = 1.0;
+    }
+
+    function toggleAmbientAudio() {
+      const label = document.getElementById('audioLabel');
+      const icon = document.getElementById('audioIcon');
+      if (!audioPlaying) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+        droneOsc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        droneOsc.type = 'sawtooth';
+        droneOsc.frequency.setValueAtTime(52, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        droneOsc.connect(gain);
+        gain.connect(audioCtx.destination);
+        droneOsc.start();
+        audioPlaying = true;
+        icon.textContent = '🔊';
+        label.textContent = i18n[currentLang].camSoundOn;
+      } else {
+        if (droneOsc) droneOsc.stop();
+        if (audioCtx) audioCtx.close();
+        audioPlaying = false;
+        icon.textContent = '🔇';
+        label.textContent = i18n[currentLang].camSoundOff;
+      }
+    }
+
+    // Procedural Animated Canvas Engine (Hero Blueprint + CCTV Stylized Night-Vision Footage)
+    function initCanvases() {
+      // 1. Hero Particles
+      const pCanvas = document.getElementById('heroParticles');
+      const pCtx = pCanvas.getContext('2d');
+      let particles = Array.from({ length: 36 }, () => ({
+        x: Math.random() * 1200,
+        y: Math.random() * 700,
+        r: Math.random() * 2 + 0.6,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: -Math.random() * 0.5 - 0.15
+      }));
+
+      // 2. Hero Blueprint Sim
+      const hCanvas = document.getElementById('heroSimCanvas');
+      const hCtx = hCanvas.getContext('2d');
+
+      // 3. CCTV Stylized Animated Surveillance Video
+      const cCanvas = document.getElementById('cctvVideoCanvas');
+      const cCtx = cCanvas.getContext('2d');
+
+      let frame = 0;
+      function animate() {
+        frame++;
+        // Resize safely
+        if (pCanvas.width !== pCanvas.offsetWidth) {
+          pCanvas.width = pCanvas.offsetWidth;
+          pCanvas.height = pCanvas.offsetHeight;
+        }
+        if (hCanvas.width !== hCanvas.offsetWidth) {
+          hCanvas.width = hCanvas.offsetWidth;
+          hCanvas.height = hCanvas.offsetHeight;
+        }
+        if (cCanvas.width !== cCanvas.offsetWidth) {
+          cCanvas.width = cCanvas.offsetWidth;
+          cCanvas.height = cCanvas.offsetHeight;
+        }
+
+        // Draw Hero Ember Particles
+        pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+        particles.forEach(pt => {
+          pt.x += pt.vx;
+          pt.y += pt.vy;
+          if (pt.y < 0) pt.y = pCanvas.height;
+          if (pt.x < 0) pt.x = pCanvas.width;
+          if (pt.x > pCanvas.width) pt.x = 0;
+          pCtx.fillStyle = 'rgba(220, 38, 38, 0.55)';
+          pCtx.beginPath();
+          pCtx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+          pCtx.fill();
+        });
+
+        // Draw Hero Room Radar Blueprint
+        const hw = hCanvas.width, hh = hCanvas.height;
+        hCtx.fillStyle = '#050706';
+        hCtx.fillRect(0, 0, hw, hh);
+        hCtx.strokeStyle = 'rgba(34, 197, 94, 0.18)';
+        hCtx.lineWidth = 1;
+        for (let x = 0; x < hw; x += 28) { hCtx.beginPath(); hCtx.moveTo(x, 0); hCtx.lineTo(x, hh); hCtx.stroke(); }
+        for (let y = 0; y < hh; y += 28) { hCtx.beginPath(); hCtx.moveTo(0, y); hCtx.lineTo(hw, y); hCtx.stroke(); }
+        // Room Walls Blueprint
+        hCtx.strokeStyle = 'rgba(220, 38, 38, 0.65)';
+        hCtx.lineWidth = 2;
+        hCtx.strokeRect(hw * 0.12, hh * 0.15, hw * 0.76, hh * 0.7);
+        hCtx.beginPath();
+        hCtx.moveTo(hw * 0.48, hh * 0.15);
+        hCtx.lineTo(hw * 0.48, hh * 0.55);
+        hCtx.stroke();
+        // Moving Squad Dots
+        for (let i = 0; i < 4; i++) {
+          const px = hw * (0.28 + 0.12 * Math.sin(frame * 0.02 + i * 1.4));
+          const py = hh * (0.52 + 0.15 * Math.cos(frame * 0.018 + i * 1.1));
+          hCtx.fillStyle = '#22c55e';
+          hCtx.beginPath();
+          hCtx.arc(px, py, 4.5, 0, Math.PI * 2);
+          hCtx.fill();
+        }
+        // Threat Entity Dot
+        const tx = hw * (0.72 + 0.08 * Math.cos(frame * 0.035));
+        const ty = hh * (0.45 + 0.18 * Math.sin(frame * 0.03));
+        hCtx.fillStyle = '#ef4444';
+        hCtx.beginPath();
+        hCtx.arc(tx, ty, 6 + Math.sin(frame * 0.15) * 2, 0, Math.PI * 2);
+        hCtx.fill();
+
+        // Draw Stylized Night-Vision Surveillance Video
+        const cw = cCanvas.width, ch = cCanvas.height;
+        const baseColor = activeClip === 1 ? '#1a0404' : (activeClip === 2 ? '#161104' : '#070b08');
+        cCtx.fillStyle = baseColor;
+        cCtx.fillRect(0, 0, cw, ch);
+
+        // Perspective Corridor Lines
+        cCtx.strokeStyle = activeClip === 1 ? 'rgba(239,68,68,0.28)' : 'rgba(180,255,200,0.22)';
+        cCtx.lineWidth = 1.5;
+        cCtx.strokeRect(cw * 0.28, ch * 0.22, cw * 0.44, ch * 0.46);
+        cCtx.beginPath();
+        cCtx.moveTo(0, 0); cCtx.lineTo(cw * 0.28, ch * 0.22);
+        cCtx.moveTo(cw, 0); cCtx.lineTo(cw * 0.72, ch * 0.22);
+        cCtx.moveTo(0, ch); cCtx.lineTo(cw * 0.28, ch * 0.68);
+        cCtx.moveTo(cw, ch); cCtx.lineTo(cw * 0.72, ch * 0.68);
+        cCtx.stroke();
+
+        // Flickering Ceiling Light Cone
+        const flicker = (Math.sin(frame * 0.27) > 0.85) ? 0.05 : 0.22;
+        const grad = cCtx.createRadialGradient(cw * 0.5, ch * 0.22, 10, cw * 0.5, ch * 0.55, cw * 0.45);
+        grad.addColorStop(0, activeClip === 1 ? `rgba(220,38,38,${flicker + 0.15})` : `rgba(220,255,230,${flicker})`);
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        cCtx.fillStyle = grad;
+        cCtx.fillRect(0, 0, cw, ch);
+
+        // Stylized Animated Silhouettes (4 Players Reacting)
+        for (let p = 0; p < 4; p++) {
+          const jitter = jumpScareFlash > 0.1 ? (Math.random() - 0.5) * 14 : Math.sin(frame * 0.06 + p) * 3;
+          const sx = cw * (0.36 + p * 0.07) + jitter;
+          const sy = ch * (0.56 + (p % 2) * 0.04);
+          // Body
+          cCtx.fillStyle = 'rgba(225, 240, 230, 0.72)';
+          cCtx.beginPath();
+          cCtx.ellipse(sx, sy + 18, 11, 22, 0, 0, Math.PI * 2);
+          cCtx.fill();
+          // Head
+          cCtx.beginPath();
+          cCtx.arc(sx, sy - 10, 8, 0, Math.PI * 2);
+          cCtx.fill();
+        }
+
+        // Shadowy Figure Appearing at Doorway during Pulse
+        if (Math.sin(frame * 0.03) > 0.35 || jumpScareFlash > 0.1) {
+          const doorX = cw * 0.63;
+          const doorY = ch * 0.45;
+          cCtx.fillStyle = 'rgba(220, 38, 38, 0.85)';
+          cCtx.beginPath();
+          cCtx.arc(doorX - 4, doorY - 12, 2.2, 0, Math.PI * 2);
+          cCtx.arc(doorX + 4, doorY - 12, 2.2, 0, Math.PI * 2);
+          cCtx.fill();
+        }
+
+        // Film Grain Static
+        for (let n = 0; n < 60; n++) {
+          cCtx.fillStyle = 'rgba(255,255,255,0.06)';
+          cCtx.fillRect(Math.random() * cw, Math.random() * ch, 2, 2);
+        }
+
+        if (jumpScareFlash > 0) jumpScareFlash *= 0.92;
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    // Live Istanbul Clock
+    setInterval(() => {
+      const nowStr = new Date().toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul' });
+      const el = document.getElementById('liveClockIstanbul');
+      if (el) el.textContent = `IST ${nowStr}`;
+      const cctvEl = document.getElementById('cctvTimer');
+      if (cctvEl) cctvEl.textContent = `${nowStr}:${String(Math.floor(Math.random() * 99)).padStart(2, '0')}`;
+    }, 1000);
+
+    // INIT ON PAGE LOAD
+    window.addEventListener('DOMContentLoaded', () => {
+      const dateInput = document.getElementById('bookingDate');
+      dateInput.min = getTomorrowStr(0);
+      dateInput.value = getTomorrowStr(1);
+
+      setLanguage('tr');
+      setBookingRoom('lab15');
+      initCanvases();
+    });
+  </script>
+</body>
+</html>
